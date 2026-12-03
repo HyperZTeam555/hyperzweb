@@ -44,8 +44,6 @@
             if (markReady()) return;
             retryOrFail();
         }).catch(function () {
-            // HyperZProxy also exposes the worker at /__hz_sw.js for pages
-            // mounted below the origin root.
             var fallback = new URL('/__hz_sw.js', location.origin);
             fallback.searchParams.set('page', location.pathname);
             fallback.searchParams.set('v', '2');
@@ -3838,6 +3836,10 @@
         }
 
         function zwebShowLoading(msg) {
+            if (currentTab && currentTab._skipLoading) {
+                zwebHideLoading();
+                return;
+            }
             var el = document.getElementById("zweb-loading");
             var txt = document.getElementById("zweb-loading-text");
             if (txt) txt.textContent = msg || "FETCHING...";
@@ -3851,6 +3853,7 @@
         }
 
         function zwebShowError(msg) {
+            if (currentTab) currentTab._skipLoading = false;
             var el = document.getElementById("zweb-error");
             var txt = document.getElementById("zweb-error-text");
             if (txt) txt.textContent = msg || "Something went wrong.";
@@ -3874,30 +3877,33 @@
         var zwebProxyMode = "on";
 
         function zwebSkipLoading() {
-            zwebLoadGen++;
             zwebHideLoading();
             zwebHideError();
-            if (currentTab) {
-                if (currentTab._directWait) {
-                    var skipWait = currentTab._directWait;
-                    currentTab._directWait = null;
-                    try { skipWait.reject(new Error('skipped')); } catch (eD) {}
+            if (!currentTab || !currentTab.frame) return;
+            currentTab._skipLoading = true;
+            var frame = currentTab.frame;
+            var url = currentTab.url || "";
+            var src = frame.getAttribute("src") || "";
+            var hasSrc = !!src && src !== "about:blank" && src !== "about:srcdoc";
+            var hasDoc = !!frame.getAttribute("srcdoc");
+            if (!hasSrc && !hasDoc && !currentTab._directWait && /^https?:\/\//i.test(url)) {
+                var liveUrl = url;
+                if (zwebProxyMode !== "off") {
+                    var direct = zwebDirectProxies();
+                    if (direct.length) {
+                        try { liveUrl = zwebDirectProxyUrl(direct[0], url); } catch (eD) {}
+                    }
                 }
-                currentTab.url = "New Tab";
-                currentTab.reportedUrl = null;
-                currentTab.subscribed = false;
-                zwebSetTabLabel(currentTab, "New Tab");
-                if (currentTab.frame) {
-                    currentTab.frame.removeAttribute("srcdoc");
-                    currentTab.frame.removeAttribute("src");
-                    try { currentTab.frame.src = "about:blank"; } catch (eS) {}
-                    currentTab.frame.style.display = "none";
-                }
+                try {
+                    frame.removeAttribute("srcdoc");
+                    frame.src = liveUrl;
+                } catch (eS) {}
             }
+            frame.style.display = "block";
+            zwebShowHome(false);
             var urlInput = document.getElementById("zweb-url");
-            if (urlInput) urlInput.value = "";
-            zwebShowHome(true);
-        } 
+            if (urlInput && url && url !== "New Tab") urlInput.value = url;
+        }
 
         function zwebToggleProxy() {
             zwebProxyMode = zwebProxyMode === "on" ? "semi" : (zwebProxyMode === "semi" ? "off" : "on");
@@ -4516,6 +4522,7 @@
                 zwebShowError("Firefox WASM needs cross-origin isolation. Make sure sw.js is served next to this page (or open HyperZWeb through HyperZProxy), then reload.");
                 return;
             }
+            targetTab._skipLoading = false;
             zwebShowHome(false);
             zwebHideError();
             var hs = document.getElementById('hyperzsearch');
@@ -4535,6 +4542,8 @@
             zwebLastAttempt = { proxyUrl: url };
 
             targetTab.frame.style.display = "none";
+            try { targetTab.frame.removeAttribute("srcdoc"); } catch (eClearDoc) {}
+            try { targetTab.frame.src = "about:blank"; } catch (eClearSrc) {}
 
             if (zwebProxyMode === "off") {
                 zwebLoadIframeDirect(url, gen);
@@ -4784,6 +4793,7 @@
         function loadZttp(input, fallbackInput, fallbackMode) {
             if (!currentTab) return;
             var gen = ++zwebLoadGen;
+            currentTab._skipLoading = false;
             zwebShowHome(false);
             zwebHideError();
             var parsed = zwebParseZttp(input);
@@ -4799,6 +4809,8 @@
             zwebLastAttempt = { input: input, fallbackInput: fallbackInput, fallbackMode: fallbackMode };
 
             currentTab.frame.style.display = "none";
+            try { currentTab.frame.removeAttribute("srcdoc"); } catch (eClearZDoc) {}
+            try { currentTab.frame.src = "about:blank"; } catch (eClearZSrc) {}
             zwebShowLoading("FETCHING DOMAIN INDEX...");
 
             zwebFetchZttp(parsed.domain, parsed.path).then(function(html) {
