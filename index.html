@@ -63,20 +63,28 @@
     <style>
         
         :root {
+            color-scheme: dark;
             --bg-main: #000;
-            --bg-elevated: rgba(10,10,10,0.45);
-            --bg-card: rgba(15,15,15,0.85);
-            --accent: #00d4ff;
-            --accent-soft: rgba(0,212,255,0.22);
-            --accent-strong: #00d4ff;
-            --accent-glow: rgba(0,212,255,0.35);
-            --accent2: #7b2fff;
-            --accent3: #00ff80;
-            --border-subtle: rgba(255,255,255,0.05);
-            --border-mid: rgba(255,255,255,0.08);
-            --text-main: #f5f5f7;
-            --text-soft: #86868b;
-            --text-muted: rgba(134,134,139,0.6);
+            --bg-elevated: rgba(8,8,8,0.97);
+            --bg-card: rgba(18,18,18,0.94);
+            --surface: rgba(255,255,255,0.04);
+            --surface-soft: rgba(255,255,255,0.03);
+            --surface-strong: rgba(18,18,18,0.94);
+            --surface-panel: rgba(8,8,8,0.97);
+            --accent: #fff;
+            --accent-soft: rgba(255,255,255,0.22);
+            --accent-strong: #fff;
+            --accent-glow: rgba(255,255,255,0.22);
+            --accent2: #e8e8e8;
+            --accent3: #bdbdbd;
+            --border-subtle: rgba(255,255,255,0.08);
+            --border-mid: rgba(255,255,255,0.10);
+            --border: rgba(255,255,255,0.10);
+            --border-strong: rgba(255,255,255,0.16);
+            --text-main: #fff;
+            --text-soft: #9a9a9a;
+            --text-muted: rgba(154,154,154,0.6);
+            --text-dim: #9a9a9a;
             --danger: #ff3d70;
             --topbar-h: 56px;
         }
@@ -95,10 +103,10 @@
             font-family: 'Rajdhani', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 14px;
             color: var(--text-main);
+            caret-color: var(--accent);
             background: var(--bg-main);
             overflow: hidden;
         }
-        body::before { content:''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,212,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.035) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: -1; }
 
         
         .topbar {
@@ -126,7 +134,7 @@
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent 0%, #00d4ff 30%, #7b2fff 50%, #00d4ff 70%, transparent 100%);
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0.16) 70%, transparent 100%);
             opacity: 0.7;
         }
 
@@ -151,8 +159,8 @@
             width: 28px;
             height: 28px;
             border-radius: 7px;
-            background: linear-gradient(135deg, #00d4ff 0%, #7b2fff 100%);
-            box-shadow: 0 0 14px rgba(0,212,255,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+            background: linear-gradient(135deg, #ffffff 0%, #bdbdbd 100%);
+            box-shadow: 0 0 14px rgba(255,255,255,0.14), inset 0 1px 0 rgba(255,255,255,0.35);
             position: relative;
             -ms-flex-negative: 0;
             flex-shrink: 0;
@@ -167,7 +175,7 @@
             transform: translate(-50%, -50%);
             font-size: 13px;
             font-weight: 900;
-            color: #fff;
+            color: #000;
             letter-spacing: -1px;
             line-height: 1;
         }
@@ -179,7 +187,7 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--accent-strong);
-            text-shadow: 0 0 16px rgba(0,212,255,0.4);
+            text-shadow: 0 0 16px rgba(255,255,255,0.18);
         }
 
         .logo span {
@@ -227,10 +235,10 @@
         }
 
         .center-buttons button.nav-active {
-            background: rgba(255,255,255,0.04);
+            background: rgba(255,255,255,0.07);
             color: var(--accent);
-            box-shadow: 0 8px 24px rgba(0,212,255,0.15);
-            border-color: rgba(0,212,255,0.55);
+            box-shadow: 0 8px 24px rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.32);
         }
 
         
@@ -263,7 +271,7 @@
         .search-btn .circle {
             width: 12px;
             height: 12px;
-            border: 2px solid #00d4ff;
+            border: 2px solid #fff;
             border: 2px solid var(--accent-strong);
             border-radius: 50%;
             -webkit-transition: all 0.2s;
@@ -273,7 +281,7 @@
         .search-btn .handle {
             width: 2px;
             height: 8px;
-            background: #00d4ff;
+            background: #fff;
             background: var(--accent-strong);
             position: absolute;
             -webkit-transform: translate(5px, 5px) rotate(45deg);
@@ -286,7 +294,7 @@
             width: 18px;
             height: 2px;
             border: none;
-            background: #00d4ff;
+            background: #fff;
             background: var(--accent-strong);
             border-radius: 2px;
             -webkit-transform: rotate(45deg);
@@ -296,16 +304,16 @@
         .search-btn.active .handle {
             width: 18px;
             height: 2px;
-            background: #00d4ff;
+            background: #fff;
             background: var(--accent-strong);
             -webkit-transform: rotate(-45deg);
             transform: rotate(-45deg);
         }
 
         .search-btn:hover {
-            border-color: rgba(0,212,255,0.5);
-            -webkit-box-shadow: 0 0 14px rgba(0,212,255,0.3);
-            box-shadow: 0 0 14px rgba(0,212,255,0.3);
+            border-color: rgba(255,255,255,0.32);
+            -webkit-box-shadow: 0 0 14px rgba(255,255,255,0.12);
+            box-shadow: 0 0 14px rgba(255,255,255,0.12);
             -webkit-transform: translateY(-50%) scale(1.06);
             transform: translateY(-50%) scale(1.06);
         }
@@ -318,8 +326,8 @@
             right: -100%;
             width: 100%;
             height: 60px;
-            background: rgba(5,9,26,0.96);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: rgba(8,8,8,0.97);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
             border-bottom: 1px solid var(--border-subtle);
             -webkit-box-shadow: 0 4px 20px rgba(0,0,0,0.5);
             box-shadow: 0 4px 20px rgba(0,0,0,0.5);
@@ -343,7 +351,7 @@
             border-radius: 8px;
             border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-mid);
-            background: rgba(0,0,0,0.5);
+            background: rgba(255,255,255,0.04);
             color: #f5f5f7;
             color: var(--text-main);
             padding: 0 16px;
@@ -354,14 +362,14 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .search-panel input::-webkit-input-placeholder { color: #4a5878; }
-        .search-panel input::-moz-placeholder { color: #4a5878; }
-        .search-panel input:-ms-input-placeholder { color: #4a5878; }
+        .search-panel input::-webkit-input-placeholder { color: #6e6e73; }
+        .search-panel input::-moz-placeholder { color: #6e6e73; }
+        .search-panel input:-ms-input-placeholder { color: #6e6e73; }
 
         .search-panel input:focus {
-            border-color: rgba(0,212,255,0.5);
-            -webkit-box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
-            box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+            border-color: rgba(255,255,255,0.36);
+            -webkit-box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
         }
 
         
@@ -402,11 +410,11 @@
         .tab {
             padding: 4px 12px;
             background: rgba(0,0,0,0.3);
-            border: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-subtle);
             border-radius: 6px;
             cursor: pointer;
-            color: #8899bb;
+            color: #9a9a9a;
             color: var(--text-soft);
             font-size: 12px;
             display: -webkit-inline-box;
@@ -421,10 +429,10 @@
         }
 
         .tab.active {
-            background: rgba(0,212,255,0.12);
-            color: #00d4ff;
+            background: rgba(255,255,255,0.09);
+            color: #fff;
             color: var(--accent-strong);
-            border-color: rgba(0,212,255,0.3);
+            border-color: rgba(255,255,255,0.24);
         }
 
         .tab .close-btn {
@@ -440,12 +448,12 @@
         .new-tab-btn {
             padding: 4px 10px;
             background: transparent;
-            color: #00d4ff;
+            color: #fff;
             color: var(--accent-strong);
             border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
-            border: 1px dashed rgba(0,212,255,0.3);
+            border: 1px dashed rgba(255,255,255,0.24);
             display: -webkit-inline-box;
             display: -ms-inline-flexbox;
             display: inline-block;
@@ -454,13 +462,13 @@
             transition: background 0.15s, border-color 0.15s;
         }
 
-        .new-tab-btn:hover { background: rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.5); }
+        .new-tab-btn:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.36); }
 
         
         #zweb-url-bar {
             height: 52px;
-            background: rgba(10,10,10,0.45); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(8,8,8,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255,255,255,0.10);
             display: -webkit-box;
             display: -ms-flexbox;
             display: flex;
@@ -482,9 +490,9 @@
             transition: all 0.2s;
         }
         .btn-fs:hover {
-            background: rgba(0,212,255,0.12);
-            border-color: rgba(0,212,255,0.4);
-            color: #00d4ff;
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.28);
+            color: #fff;
         }
 
         .zweb-fs-exit {
@@ -536,9 +544,9 @@
         }
 
         #zweb-url:focus {
-            border-color: rgba(0,212,255,0.52);
-            -webkit-box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
-            box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
+            border-color: rgba(255,255,255,0.36);
+            -webkit-box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
         }
 
         #zweb-frame { display: none; }
@@ -599,8 +607,8 @@
         }
 
         #zweb-home-input:focus {
-            border-color: rgba(0,212,255,0.62);
-            box-shadow: 0 0 0 3px rgba(0,212,255,0.08), 0 14px 40px rgba(0,0,0,0.28);
+            border-color: rgba(255,255,255,0.38);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.08), 0 14px 40px rgba(0,0,0,0.28);
         }
 
         
@@ -625,86 +633,86 @@
             transition: border-color 0.18s, color 0.18s, background 0.18s, box-shadow 0.18s;
         }
         .zweb-home-action-btn:hover {
-            border-color: rgba(0,212,255,0.55);
+            border-color: rgba(255,255,255,0.32);
             color: var(--text-main);
-            background: rgba(0,212,255,0.08);
-            box-shadow: 0 0 14px rgba(0,212,255,0.15);
+            background: rgba(255,255,255,0.06);
+            box-shadow: 0 0 14px rgba(255,255,255,0.06);
         }
 
         
         .zweb-bookmarks { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px; max-width: 600px; }
         .zweb-bookmark { position: relative; width: 56px; height: 56px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.2s; user-select: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .zweb-bookmark:hover { background: rgba(0,212,255,0.1); border-color: rgba(0,212,255,0.3); transform: translateY(-2px); }
+        .zweb-bookmark:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.26); transform: translateY(-2px); }
         .zweb-bookmark img { width: 32px; height: 32px; border-radius: 4px; object-fit: contain; }
-        .zweb-bookmark-fallback { font-family: 'Orbitron', monospace; font-size: 18px; font-weight: 700; color: #00d4ff; text-transform: uppercase; letter-spacing: 1px; }
-        .zweb-bookmarks-label { text-align: center; margin-top: 10px; min-height: 20px; font-family: 'Rajdhani', sans-serif; font-size: 14px; color: #00d4ff; opacity: 0; transition: opacity 0.2s; }
+        .zweb-bookmark-fallback { font-family: 'Orbitron', monospace; font-size: 18px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+        .zweb-bookmarks-label { text-align: center; margin-top: 10px; min-height: 20px; font-family: 'Rajdhani', sans-serif; font-size: 14px; color: #e8e8e8; opacity: 0; transition: opacity 0.2s; }
         .zweb-bookmarks-label.visible { opacity: 1; }
-        .zweb-bookmark-add { background: rgba(0,255,128,0.08); border-color: rgba(0,255,128,0.2); color: #00ff80; font-size: 24px; font-weight: 700; }
-        .zweb-bookmark-add:hover { background: rgba(0,255,128,0.15); border-color: rgba(0,255,128,0.4); }
+        .zweb-bookmark-add { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16); color: #fff; font-size: 24px; font-weight: 700; }
+        .zweb-bookmark-add:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.36); }
         
-        .zweb-ctx-menu { position: fixed; background: rgba(15,15,15,0.92); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,0.6); z-index: 2147483647; min-width: 140px; overflow: hidden; animation: zwebAlertIn 0.15s ease; }
+        .zweb-ctx-menu { position: fixed; background: rgba(8,8,8,0.97); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,0.6); z-index: 2147483647; min-width: 140px; overflow: hidden; animation: zwebAlertIn 0.15s ease; }
         .zweb-ctx-item { padding: 10px 16px; font-family: 'Rajdhani', sans-serif; font-size: 14px; color: #ccc; cursor: pointer; transition: background 0.15s, color 0.15s; display: flex; align-items: center; gap: 8px; }
-        .zweb-ctx-item:hover { background: rgba(0,212,255,0.1); color: #00d4ff; }
+        .zweb-ctx-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
         .zweb-ctx-item.danger:hover { background: rgba(231,76,60,0.15); color: #e74c3c; }
         .zweb-ctx-sep { height: 1px; background: rgba(255,255,255,0.08); margin: 0; }
 
         
         .zweb-alert-overlay { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; animation: zwebAlertIn 0.2s ease; }
-        .zweb-alert-box { background: rgba(20,20,20,0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px 40px; max-width: 380px; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.6); }
+        .zweb-alert-box { background: rgba(8,8,8,0.97); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 32px 40px; max-width: 380px; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.6); }
         .zweb-alert-title { font-family: 'Orbitron', monospace; font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
         .zweb-alert-msg { font-family: 'Rajdhani', sans-serif; font-size: 15px; color: #ccc; line-height: 1.5; margin-bottom: 24px; }
-        .zweb-alert-input { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 14px; outline: none; margin-bottom: 24px; }
+        .zweb-alert-input { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 14px; outline: none; margin-bottom: 24px; }
         .zweb-alert-btns { display: flex; gap: 12px; justify-content: center; }
         .zweb-alert-btn { padding: 10px 24px; border-radius: 8px; border: none; font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
         .zweb-alert-btn-yes { background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); }
         .zweb-alert-btn-yes:hover { background: rgba(231,76,60,0.25); }
         .zweb-alert-btn-no { background: rgba(255,255,255,0.05); color: #aaa; border: 1px solid rgba(255,255,255,0.1); }
         .zweb-alert-btn-no:hover { background: rgba(255,255,255,0.1); }
-        .zweb-alert-btn-ok { background: rgba(0,212,255,0.15); color: #00d4ff; border: 1px solid rgba(0,212,255,0.3); }
-        .zweb-alert-btn-ok:hover { background: rgba(0,212,255,0.25); }
+        .zweb-alert-btn-ok { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+        .zweb-alert-btn-ok:hover { background: rgba(255,255,255,0.14); }
         @keyframes zwebAlertIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 
         
         .zweb-settings-overlay { position: fixed; inset: 0; z-index: 2147483646; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; animation: zwebAlertIn 0.2s ease; }
-        .zweb-settings-box { background: rgba(15,15,15,0.92); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px 40px; min-width: 360px; max-width: 440px; box-shadow: 0 24px 64px rgba(0,0,0,0.6); }
-        .zweb-settings-title { font-family: 'Orbitron', monospace; font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #00d4ff; margin-bottom: 24px; }
+        .zweb-settings-box { background: rgba(8,8,8,0.97); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 32px 40px; min-width: 360px; max-width: 440px; box-shadow: 0 24px 64px rgba(0,0,0,0.6); }
+        .zweb-settings-title { font-family: 'Orbitron', monospace; font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff; margin-bottom: 24px; }
         .zweb-settings-row { margin-bottom: 20px; }
         .zweb-settings-label { font-family: 'Rajdhani', sans-serif; font-size: 14px; color: #aaa; margin-bottom: 8px; display: block; }
-        .zweb-settings-select { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: #f5f5f7; font-family: 'Rajdhani', sans-serif; font-size: 14px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300d4ff' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
-        .zweb-settings-select:focus { border-color: rgba(0,212,255,0.4); }
-        .zweb-settings-select option { background: rgba(15,15,15,0.95); color: #f5f5f7; }
+        .zweb-settings-select { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.04); color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 14px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+        .zweb-settings-select:focus { border-color: rgba(255,255,255,0.32); }
+        .zweb-settings-select option { background: rgba(8,8,8,0.97); color: #fff; }
         
         .zweb-custom-dd { position: relative; width: 100%; }
-        .zweb-custom-dd-trigger { width: 100%; padding: 10px 36px 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: #f5f5f7; font-family: 'Rajdhani', sans-serif; font-size: 14px; cursor: pointer; outline: none; position: relative; transition: border-color 0.2s; }
-        .zweb-custom-dd-trigger:hover, .zweb-custom-dd-trigger:focus { border-color: rgba(0,212,255,0.4); }
-        .zweb-custom-dd.open .zweb-custom-dd-trigger { border-color: rgba(0,212,255,0.5); }
-        .zweb-custom-dd-trigger::after { content: ''; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300d4ff' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; transition: transform 0.2s; }
+        .zweb-custom-dd-trigger { width: 100%; padding: 10px 36px 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.04); color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 14px; cursor: pointer; outline: none; position: relative; transition: border-color 0.2s; }
+        .zweb-custom-dd-trigger:hover, .zweb-custom-dd-trigger:focus { border-color: rgba(255,255,255,0.32); }
+        .zweb-custom-dd.open .zweb-custom-dd-trigger { border-color: rgba(255,255,255,0.42); }
+        .zweb-custom-dd-trigger::after { content: ''; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; transition: transform 0.2s; }
         .zweb-custom-dd.open .zweb-custom-dd-trigger::after { transform: translateY(-50%) rotate(180deg); }
-        .zweb-custom-dd-list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 200px; overflow-y: auto; background: rgba(15,15,15,0.92); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); z-index: 10; display: none; animation: zwebAlertIn 0.15s ease; }
+        .zweb-custom-dd-list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 200px; overflow-y: auto; background: rgba(8,8,8,0.97); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); z-index: 10; display: none; animation: zwebAlertIn 0.15s ease; }
         .zweb-custom-dd.open .zweb-custom-dd-list { display: block; }
         .zweb-custom-dd-opt { padding: 10px 14px; color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 14px; cursor: pointer; transition: background 0.15s, color 0.15s; }
-        .zweb-custom-dd-opt:hover { background: rgba(0,212,255,0.1); color: #00d4ff; }
-        .zweb-custom-dd-opt.selected { background: rgba(255,255,255,0.08); color: #00d4ff; }
-        .zweb-custom-dd-opt.selected::before { content: '\2713  '; color: #00d4ff; }
+        .zweb-custom-dd-opt:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .zweb-custom-dd-opt.selected { background: rgba(255,255,255,0.10); color: #fff; }
+        .zweb-custom-dd-opt.selected::before { content: '\2713  '; color: #fff; }
         
         .zweb-custom-dd-list::-webkit-scrollbar { width: 6px; }
         .zweb-custom-dd-list::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 3px; }
-        .zweb-custom-dd-list::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
-        .zweb-custom-dd-list::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,0.5); }
+        .zweb-custom-dd-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 3px; }
+        .zweb-custom-dd-list::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.32); }
         .zweb-toggle-row { display: flex; align-items: center; justify-content: space-between; }
         .zweb-toggle-label { font-family: 'Rajdhani', sans-serif; font-size: 14px; color: #ccc; }
         .zweb-toggle { position: relative; width: 44px; height: 24px; background: rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; transition: background 0.2s; }
-        .zweb-toggle.on { background: rgba(0,212,255,0.3); }
+        .zweb-toggle.on { background: rgba(255,255,255,0.28); }
         .zweb-toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #888; transition: all 0.2s; }
-        .zweb-toggle.on::after { left: 23px; background: #00d4ff; }
-        .zweb-settings-close { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(0,212,255,0.2); background: rgba(0,212,255,0.08); color: #00d4ff; font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; margin-top: 8px; }
-        .zweb-settings-close:hover { background: rgba(255,255,255,0.08); }
+        .zweb-toggle.on::after { left: 23px; background: #fff; }
+        .zweb-settings-close { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #fff; font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; margin-top: 8px; }
+        .zweb-settings-close:hover { background: rgba(255,255,255,0.12); }
 
         
         .zweb-modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(2,3,10,0.72);
+            background: rgba(0,0,0,0.76);
             backdrop-filter: blur(3px);
             -webkit-backdrop-filter: blur(3px);
             z-index: 300;
@@ -717,13 +725,13 @@
 
         .zweb-modal-panel {
             background: var(--bg-elevated);
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.12);
             border-radius: 14px;
             width: min(560px, 100%);
             max-height: min(640px, 85vh);
             display: flex;
             flex-direction: column;
-            box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,212,255,0.05);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.60);
             overflow: hidden;
         }
         .zweb-modal-panel-narrow { width: min(420px, 100%); }
@@ -759,7 +767,7 @@
             height: 38px;
             border-radius: 8px;
             border: 1px solid var(--border-mid);
-            background: rgba(255,255,255,0.03);
+            background: rgba(255,255,255,0.04);
             color: var(--text-main);
             padding: 0 14px;
             font: inherit;
@@ -769,8 +777,8 @@
             flex-shrink: 0;
         }
         .zweb-modal-search:focus {
-            border-color: rgba(0,212,255,0.5);
-            box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+            border-color: rgba(255,255,255,0.36);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
         }
 
         .zweb-modal-body {
@@ -778,12 +786,12 @@
             overflow-y: auto;
             flex: 1;
             min-height: 0;
-            scrollbar-color: rgba(0,212,255,0.2) transparent;
+            scrollbar-color: rgba(255,255,255,0.18) transparent;
             scrollbar-width: thin;
         }
         .zweb-modal-body::-webkit-scrollbar { width: 6px; }
         .zweb-modal-body::-webkit-scrollbar-track { background: transparent; }
-        .zweb-modal-body::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 3px; }
+        .zweb-modal-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 3px; }
 
         .zweb-modal-status {
             color: var(--text-soft);
@@ -808,8 +816,8 @@
             transition: border-color 0.15s, background 0.15s;
         }
         .zweb-domain-item:hover {
-            border-color: rgba(0,212,255,0.4);
-            background: rgba(0,212,255,0.08);
+            border-color: rgba(255,255,255,0.32);
+            background: rgba(255,255,255,0.06);
         }
         .zweb-domain-item .zweb-domain-dot {
             width: 6px; height: 6px;
@@ -852,11 +860,11 @@
             cursor: pointer;
             transition: background 0.18s, color 0.18s;
         }
-        .zweb-github-switch-btn:hover { color: var(--text-main); background: rgba(0,212,255,0.08); }
+        .zweb-github-switch-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.06); }
         .zweb-github-switch-btn.active {
-            background: rgba(0,212,255,0.16);
+            background: rgba(255,255,255,0.10);
             color: var(--accent-strong);
-            box-shadow: 0 0 10px rgba(0,212,255,0.2);
+            box-shadow: 0 0 10px rgba(255,255,255,0.08);
         }
 
         .zweb-github-avatar {
@@ -894,24 +902,24 @@
             margin-top: 10px;
             background: var(--accent);
             border: none;
-            color: #020a14;
+            color: #000;
             font-weight: 700;
             font-size: 13px;
             padding: 10px 22px;
             border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 0 14px rgba(0,212,255,0.35);
+            box-shadow: 0 0 14px rgba(255,255,255,0.14);
             transition: opacity 0.15s, background 0.15s, color 0.15s, box-shadow 0.15s;
         }
         .zweb-github-open-btn:hover { opacity: 0.88; }
         .zweb-github-open-btn.zweb-github-open-btn-outline {
             background: transparent;
             color: var(--accent-strong);
-            border: 1px solid rgba(0,212,255,0.4);
+            border: 1px solid rgba(255,255,255,0.26);
             box-shadow: none;
         }
         .zweb-github-open-btn.zweb-github-open-btn-outline:hover {
-            background: rgba(0,212,255,0.08);
+            background: rgba(255,255,255,0.06);
             opacity: 1;
         }
 
@@ -938,7 +946,7 @@
             margin-bottom: 14px;
             transition: border-color 0.15s, color 0.15s;
         }
-        .zweb-md-back-btn:hover { border-color: rgba(0,212,255,0.4); color: var(--text-main); }
+        .zweb-md-back-btn:hover { border-color: rgba(255,255,255,0.3); color: var(--text-main); }
 
         .zweb-md-content {
             color: var(--text-soft);
@@ -965,11 +973,11 @@
         .zweb-md-content li { margin-bottom: 4px; }
         .zweb-md-content hr { border: none; border-top: 1px solid var(--border-subtle); margin: 18px 0; }
         .zweb-md-content blockquote {
-            border-left: 3px solid rgba(0,212,255,0.4);
+            border-left: 3px solid rgba(255,255,255,0.22);
             margin: 0 0 12px;
             padding: 4px 14px;
             color: var(--text-muted);
-            background: rgba(0,212,255,0.04);
+            background: rgba(255,255,255,0.03);
         }
         .zweb-md-content code.zweb-md-code-inline {
             background: rgba(255,255,255,0.03);
@@ -1078,17 +1086,17 @@
         .btn-go {
             height: 32px;
             padding: 0 16px;
-            background: #00d4ff;
+            background: #fff;
             background: var(--accent);
             border: none;
             border-radius: 6px;
             font-weight: 700;
             font-size: 12px;
             cursor: pointer;
-            color: #020a14;
+            color: #000;
             letter-spacing: 0.5px;
-            -webkit-box-shadow: 0 0 12px rgba(0,212,255,0.4);
-            box-shadow: 0 0 12px rgba(0,212,255,0.4);
+            -webkit-box-shadow: 0 0 12px rgba(255,255,255,0.18);
+            box-shadow: 0 0 12px rgba(255,255,255,0.18);
             -webkit-transition: opacity 0.15s, box-shadow 0.15s;
             transition: opacity 0.15s, box-shadow 0.15s;
             font-family: inherit;
@@ -1096,8 +1104,8 @@
 
         .btn-go:hover {
             opacity: 0.88;
-            -webkit-box-shadow: 0 0 20px rgba(0,212,255,0.6);
-            box-shadow: 0 0 20px rgba(0,212,255,0.6);
+            -webkit-box-shadow: 0 0 20px rgba(255,255,255,0.30);
+            box-shadow: 0 0 20px rgba(255,255,255,0.30);
         }
 
         
@@ -1116,29 +1124,29 @@
         }
 
         .btn-proxy-toggle.proxy-on {
-            background: rgba(0,212,255,0.12);
-            border: 1px solid rgba(0,212,255,0.4);
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.28);
             color: var(--accent-strong);
-            -webkit-box-shadow: 0 0 10px rgba(0,212,255,0.2);
-            box-shadow: 0 0 10px rgba(0,212,255,0.2);
+            -webkit-box-shadow: 0 0 10px rgba(255,255,255,0.08);
+            box-shadow: 0 0 10px rgba(255,255,255,0.08);
         }
         .btn-proxy-toggle.proxy-on:hover {
-            background: rgba(0,212,255,0.2);
-            -webkit-box-shadow: 0 0 14px rgba(0,212,255,0.35);
-            box-shadow: 0 0 14px rgba(0,212,255,0.35);
+            background: rgba(255,255,255,0.14);
+            -webkit-box-shadow: 0 0 14px rgba(255,255,255,0.12);
+            box-shadow: 0 0 14px rgba(255,255,255,0.12);
         }
 
         .btn-proxy-toggle.proxy-semi {
-            background: rgba(255,170,0,0.12);
-            border: 1px solid rgba(255,170,0,0.4);
-            color: #ffaa00;
-            -webkit-box-shadow: 0 0 10px rgba(255,170,0,0.18);
-            box-shadow: 0 0 10px rgba(255,170,0,0.18);
+            background: rgba(255,255,255,0.04);
+            border: 1px dashed rgba(255,255,255,0.30);
+            color: #e8e8e8;
+            -webkit-box-shadow: none;
+            box-shadow: none;
         }
         .btn-proxy-toggle.proxy-semi:hover {
-            background: rgba(255,170,0,0.2);
-            -webkit-box-shadow: 0 0 14px rgba(255,170,0,0.3);
-            box-shadow: 0 0 14px rgba(255,170,0,0.3);
+            background: rgba(255,255,255,0.09);
+            -webkit-box-shadow: 0 0 12px rgba(255,255,255,0.08);
+            box-shadow: 0 0 12px rgba(255,255,255,0.08);
         }
 
         .btn-proxy-toggle.proxy-off {
@@ -1155,13 +1163,13 @@
         #games {
             padding: 28px 28px 28px;
             overflow-y: auto;
-            scrollbar-color: rgba(0,212,255,0.2) transparent;
+            scrollbar-color: rgba(255,255,255,0.18) transparent;
             scrollbar-width: thin;
         }
 
         #games::-webkit-scrollbar { width: 6px; }
         #games::-webkit-scrollbar-track { background: transparent; }
-        #games::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 3px; }
+        #games::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 3px; }
 
         
         #games::before {
@@ -1170,7 +1178,7 @@
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 3px;
-            color: rgba(0,212,255,0.4);
+            color: rgba(255,255,255,0.42);
             margin-bottom: 20px;
         }
 
@@ -1184,10 +1192,10 @@
         }
 
         .game-card {
-            background: rgba(15,15,15,0.85);
+            background: rgba(18,18,18,0.94);
             background: var(--bg-card);
-            border: 1px solid rgba(255,255,255,0.05);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid rgba(255,255,255,0.10);
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 20px 20px 18px;
             width: 230px;
@@ -1204,17 +1212,17 @@
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 2px;
-            background: -webkit-linear-gradient(left, transparent, rgba(0,212,255,0.5) 40%, rgba(123,47,255,0.5) 60%, transparent);
-            background: linear-gradient(90deg, transparent, rgba(0,212,255,0.5) 40%, rgba(123,47,255,0.5) 60%, transparent);
+            background: -webkit-linear-gradient(left, transparent, rgba(255,255,255,0.55) 40%, rgba(232,232,232,0.3) 60%, transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55) 40%, rgba(232,232,232,0.3) 60%, transparent);
             opacity: 0;
             -webkit-transition: opacity 0.2s;
             transition: opacity 0.2s;
         }
 
         .game-card:hover {
-            border-color: rgba(0,212,255,0.25);
-            -webkit-box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,212,255,0.1);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,212,255,0.1);
+            border-color: rgba(255,255,255,0.26);
+            -webkit-box-shadow: 0 8px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
             -webkit-transform: translateY(-2px);
             transform: translateY(-2px);
         }
@@ -1232,7 +1240,7 @@
 
         .game-card p {
             margin: 0;
-            color: #8899bb;
+            color: #9a9a9a;
             color: var(--text-soft);
             font-size: 12px;
             line-height: 1.5;
@@ -1243,12 +1251,12 @@
             display: inline-block;
             margin-top: 14px;
             padding: 7px 16px;
-            background: rgba(0,212,255,0.1);
-            border: 1px solid rgba(0,212,255,0.3);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.18);
             border-radius: 6px;
             cursor: pointer;
             font-weight: 700;
-            color: #00d4ff;
+            color: #fff;
             color: var(--accent-strong);
             font-size: 12px;
             letter-spacing: 0.3px;
@@ -1259,10 +1267,10 @@
         }
 
         .btn-small:hover {
-            background: rgba(0,212,255,0.2);
-            border-color: rgba(0,212,255,0.6);
-            -webkit-box-shadow: 0 0 12px rgba(0,212,255,0.25);
-            box-shadow: 0 0 12px rgba(0,212,255,0.25);
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,255,255,0.38);
+            -webkit-box-shadow: 0 0 12px rgba(255,255,255,0.10);
+            box-shadow: 0 0 12px rgba(255,255,255,0.10);
         }
 
         
@@ -1274,7 +1282,7 @@
             width: 100%;
             height: -webkit-calc(100vh - 64px);
             height: calc(100vh - var(--topbar-h));
-            background: rgba(3,4,14,0.97);
+            background: rgba(0,0,0,0.97);
             display: none;
             z-index: 25;
             -webkit-box-sizing: border-box;
@@ -1286,18 +1294,6 @@
         }
 
         
-        #game-overlay::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
-            z-index: 0;
-            top: 0; left: 0; right: 0; bottom: 0;
-        }
 
         #game-close {
             position: absolute;
@@ -1309,7 +1305,7 @@
             border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-mid);
             background: rgba(0,0,0,0.5);
-            color: #8899bb;
+            color: #9a9a9a;
             color: var(--text-soft);
             font-weight: bold;
             cursor: pointer;
@@ -1424,12 +1420,12 @@
 
         .game-options label {
             font-size: 12px;
-            color: #8899bb;
+            color: #9a9a9a;
             color: var(--text-soft);
         }
 
         .game-options select {
-            background: rgba(0,0,0,0.5);
+            background: rgba(255,255,255,0.04);
             color: #f5f5f7;
             color: var(--text-main);
             border: 1px solid rgba(255,255,255,0.08);
@@ -1443,7 +1439,7 @@
             transition: border-color 0.15s;
         }
 
-        .game-options select:focus { border-color: rgba(0,212,255,0.4); }
+        .game-options select:focus { border-color: rgba(255,255,255,0.32); }
 
         
         .board {
@@ -1495,19 +1491,19 @@
             transition: background 0.12s, border-color 0.12s;
         }
 
-        .cell:hover { background: rgba(0,212,255,0.06); border-color: rgba(0,212,255,0.2); }
+        .cell:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.22); }
 
         .cell.reversi-cell { font-size: 20px; }
 
         .cell.minesweeper-cell {
             font-size: 13px;
             font-weight: 700;
-            background: rgba(10,16,32,0.8);
+            background: rgba(18,18,18,0.8);
             border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-mid);
         }
 
-        .cell.minesweeper-cell:hover { background: rgba(0,212,255,0.08); }
+        .cell.minesweeper-cell:hover { background: rgba(255,255,255,0.08); }
 
         .cell.minesweeper-cell.revealed {
             background: rgba(0,0,0,0.3);
@@ -1525,7 +1521,7 @@
             min-height: 20px;
             text-align: center;
             font-size: 12px;
-            color: #8899bb;
+            color: #9a9a9a;
             color: var(--text-soft);
             letter-spacing: 0.3px;
         }
@@ -1551,15 +1547,15 @@
             border-radius: 10px;
             display: block;
             margin: 0 auto;
-            -webkit-box-shadow: 0 0 30px rgba(0,0,0,0.8), 0 0 1px rgba(0,212,255,0.2) inset;
-            box-shadow: 0 0 30px rgba(0,0,0,0.8), 0 0 1px rgba(0,212,255,0.2) inset;
+            -webkit-box-shadow: 0 0 30px rgba(0,0,0,0.8), 0 0 1px rgba(255,255,255,0.10) inset;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8), 0 0 1px rgba(255,255,255,0.10) inset;
         }
 
         #pong-status {
             text-align: center;
             margin-top: 10px;
             font-size: 12px;
-            color: #8899bb;
+            color: #9a9a9a;
             color: var(--text-soft);
         }
 
@@ -1590,16 +1586,16 @@
             border-radius: 12px;
             padding: 16px;
             overflow-y: scroll;
-            background: rgba(0,0,0,0.35);
-            border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(8,8,8,0.90);
+            border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-subtle);
-            scrollbar-color: rgba(0,212,255,0.15) transparent;
+            scrollbar-color: rgba(255,255,255,0.16) transparent;
             scrollbar-width: thin;
         }
 
         #chat-log::-webkit-scrollbar { width: 6px; }
         #chat-log::-webkit-scrollbar-track { background: transparent; }
-        #chat-log::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.15); border-radius: 3px; }
+        #chat-log::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 3px; }
 
         .chat-msg {
             margin-bottom: 10px;
@@ -1613,10 +1609,10 @@
 
         .chat-msg.user {
             margin-left: auto;
-            background: rgba(0,212,255,0.15);
+            background: rgba(255,255,255,0.10);
             color: #f5f5f7;
             color: var(--text-main);
-            border: 1px solid rgba(0,212,255,0.25);
+            border: 1px solid rgba(255,255,255,0.16);
             border-bottom-right-radius: 3px;
         }
 
@@ -1625,7 +1621,7 @@
             background: rgba(255,255,255,0.04);
             color: #f5f5f7;
             color: var(--text-main);
-            border: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-subtle);
             border-bottom-left-radius: 3px;
         }
@@ -1652,8 +1648,8 @@
         .wma-suggest-chip {
             padding: 6px 12px;
             border-radius: 14px;
-            border: 1px solid rgba(0,212,255,0.25);
-            background: rgba(0,212,255,0.08);
+            border: 1px solid rgba(255,255,255,0.16);
+            background: rgba(255,255,255,0.05);
             color: var(--accent);
             font-family: 'Rajdhani', sans-serif;
             font-size: 13px;
@@ -1663,8 +1659,8 @@
             white-space: nowrap;
         }
         .wma-suggest-chip:hover {
-            background: rgba(0,212,255,0.18);
-            border-color: rgba(0,212,255,0.55);
+            background: rgba(255,255,255,0.10);
+            border-color: rgba(255,255,255,0.36);
             transform: translateY(-1px);
         }
         .wma-suggest-chip b { color: #fff; }
@@ -1686,7 +1682,7 @@
             border-radius: 8px;
             border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-mid);
-            background: rgba(0,0,0,0.5);
+            background: rgba(255,255,255,0.04);
             color: #f5f5f7;
             color: var(--text-main);
             padding: 0 14px;
@@ -1697,14 +1693,14 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        #chat-input::-webkit-input-placeholder { color: #4a5878; }
-        #chat-input::-moz-placeholder { color: #4a5878; }
-        #chat-input:-ms-input-placeholder { color: #4a5878; }
+        #chat-input::-webkit-input-placeholder { color: #6e6e73; }
+        #chat-input::-moz-placeholder { color: #6e6e73; }
+        #chat-input:-ms-input-placeholder { color: #6e6e73; }
 
         #chat-input:focus {
-            border-color: rgba(0,212,255,0.4);
-            -webkit-box-shadow: 0 0 0 2px rgba(0,212,255,0.1);
-            box-shadow: 0 0 0 2px rgba(0,212,255,0.1);
+            border-color: rgba(255,255,255,0.34);
+            -webkit-box-shadow: 0 0 0 2px rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.08);
         }
 
         #chat-send {
@@ -1712,15 +1708,15 @@
             height: 40px;
             border-radius: 8px;
             border: none;
-            background: #00d4ff;
+            background: #fff;
             background: var(--accent);
-            color: #020a14;
+            color: #000;
             font-weight: 700;
             cursor: pointer;
             font-size: 13px;
             letter-spacing: 0.5px;
-            -webkit-box-shadow: 0 0 12px rgba(0,212,255,0.35);
-            box-shadow: 0 0 12px rgba(0,212,255,0.35);
+            -webkit-box-shadow: 0 0 12px rgba(255,255,255,0.16);
+            box-shadow: 0 0 12px rgba(255,255,255,0.16);
             -webkit-transition: opacity 0.15s;
             transition: opacity 0.15s;
             font-family: inherit;
@@ -1733,7 +1729,7 @@
             position: relative;
             width: 356px;
             height: 356px;
-            background: #040810;
+            background: #0a0a0a;
             border-radius: 10px;
             border: 1px solid var(--border-subtle);
             padding: 8px;
@@ -1746,9 +1742,9 @@
             position: absolute;
             width: 80px;
             height: 80px;
-            background: #0d1a2e;
+            background: #141414;
             border-radius: 6px;
-            border: 1px solid #1a2a44;
+            border: 1px solid #242424;
         }
 
         .tile-2048 {
@@ -1787,15 +1783,15 @@
             100% { transform: scale(1); }
         }
 
-        .tile-2048[data-val="2"]    { background: #3a4a6a; }
-        .tile-2048[data-val="4"]    { background: #4a5a7a; }
-        .tile-2048[data-val="8"]    { background: #5a6a8a; }
-        .tile-2048[data-val="16"]   { background: #6a7a9a; }
-        .tile-2048[data-val="32"]   { background: #00b4ff; color: #02030a; }
-        .tile-2048[data-val="64"]   { background: #00e0ff; color: #02030a; }
-        .tile-2048[data-val="128"]  { background: #00ff88; color: #02030a; font-size: 28px; }
-        .tile-2048[data-val="256"]  { background: #ffff00; color: #02030a; font-size: 28px; }
-        .tile-2048[data-val="512"]  { background: #ffaa00; color: #02030a; font-size: 28px; }
+        .tile-2048[data-val="2"]    { background: #262626; }
+        .tile-2048[data-val="4"]    { background: #333333; }
+        .tile-2048[data-val="8"]    { background: #444444; }
+        .tile-2048[data-val="16"]   { background: #585858; }
+        .tile-2048[data-val="32"]   { background: #9a9a9a; color: #000; }
+        .tile-2048[data-val="64"]   { background: #bdbdbd; color: #000; }
+        .tile-2048[data-val="128"]  { background: #e8e8e8; color: #000; font-size: 28px; }
+        .tile-2048[data-val="256"]  { background: #ffffff; color: #000; font-size: 28px; }
+        .tile-2048[data-val="512"]  { background: #ffaa00; color: #000; font-size: 28px; }
         .tile-2048[data-val="1024"] { background: #ff6600; color: #f5f7ff; font-size: 24px; }
         .tile-2048[data-val="2048"] { background: #ff4b81; color: #f5f7ff; font-size: 22px; font-weight: 900; }
         .tile-2048[data-val="4096"] { background: #ff0066; color: #f5f7ff; font-size: 22px; }
@@ -1825,30 +1821,30 @@
             justify-content: center;
             cursor: pointer;
             font-size: 32px;
-            border: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-subtle);
             border-radius: 6px;
         }
 
         .cell.chess-cell.light {
-            background: #0a1422;
+            background: #161616;
             border: 1px solid rgba(255,255,255,0.08);
         }
 
         .cell.chess-cell.dark {
-            background: #050d18;
+            background: #080808;
             border: 1px solid rgba(255,255,255,0.05);
         }
 
         .cell.chess-cell:hover {
-            border-color: rgba(0,212,255,0.35);
+            border-color: rgba(255,255,255,0.32);
         }
 
         .cell.chess-cell.selected {
-            background: rgba(0,212,255,0.22) !important;
-            border-color: rgba(0,212,255,0.7) !important;
-            -webkit-box-shadow: 0 0 10px rgba(0,212,255,0.3);
-            box-shadow: 0 0 10px rgba(0,212,255,0.3);
+            background: rgba(255,255,255,0.20) !important;
+            border-color: rgba(255,255,255,0.65) !important;
+            -webkit-box-shadow: 0 0 10px rgba(255,255,255,0.16);
+            box-shadow: 0 0 10px rgba(255,255,255,0.16);
         }
 
         .cell.chess-cell.highlight {
@@ -1871,24 +1867,24 @@
             cursor: pointer;
             font-size: 20px;
             position: relative;
-            border: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
             border: 1px solid var(--border-subtle);
             border-radius: 6px;
         }
 
         .checkers-square.light {
-            background: #0a1422;
+            background: #161616;
             border: 1px solid rgba(255,255,255,0.08);
         }
 
         .checkers-square.dark {
-            background: #050d18;
+            background: #080808;
             border: 1px solid rgba(255,255,255,0.05);
         }
 
         .checkers-square.selected {
-            background: rgba(0,212,255,0.22) !important;
-            border-color: rgba(0,212,255,0.7) !important;
+            background: rgba(255,255,255,0.20) !important;
+            border-color: rgba(255,255,255,0.65) !important;
         }
 
         .checkers-square.highlight {
@@ -1896,7 +1892,7 @@
             border-color: rgba(0,255,136,0.5) !important;
         }
 
-        .checkers-square:hover { border-color: rgba(0,212,255,0.3); }
+        .checkers-square:hover { border-color: rgba(255,255,255,0.3); }
 
         .checkers-piece {
             width: 32px;
@@ -1948,8 +1944,8 @@
         }
 
         .cell.connect4-cell:hover {
-            background: rgba(0,212,255,0.08);
-            border-color: rgba(0,212,255,0.3);
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.26);
         }
 
         .connect4-piece {
@@ -2102,7 +2098,7 @@
         </div>
 
         <div id="hyperzsearch" style="display:none; padding:20px; color:white; overflow-y:auto; height:calc(100vh - 64px);">
-            <h2 style="color:#00e0ff; margin-top:0;">HyperZSearch Results</h2>
+            <h2 style="color:#fff; margin-top:0;">HyperZSearch Results</h2>
             <div id="hyperzsearch-results"></div>
         </div>
     </div>
@@ -2633,16 +2629,16 @@
                 </div>
 
                 <div id="gridmaze-container" style="width:100%; overflow:auto; display:flex; justify-content:center; touch-action:none;">
-                    <canvas id="gridmaze-canvas" style="display:block; image-rendering:pixelated; image-rendering:crisp-edges; border:1px solid rgba(255,255,255,0.08); border-radius:6px; box-shadow:0 0 24px rgba(0,212,255,0.1);"></canvas>
+                    <canvas id="gridmaze-canvas" style="display:block; image-rendering:pixelated; image-rendering:crisp-edges; border:1px solid rgba(255,255,255,0.08); border-radius:6px; box-shadow:0 0 24px rgba(255,255,255,0.08);"></canvas>
                 </div>
 
                 <div style="color:var(--text-soft); font-size:12px; text-align:center; line-height:1.8;">
                     <span style="color:var(--accent-strong);">Arrow Keys / WASD</span> to move &nbsp;|&nbsp;
                     <span style="color:#00ff88;">■</span> Start &nbsp;
                     <span style="color:#ff3d70;">■</span> End &nbsp;
-                    <span style="color:#00d4ff;">■</span> You &nbsp;
+                    <span style="color:#fff;">■</span> You &nbsp;
                     <span style="color:#ffd700;" id="gridmaze-key-legend" style="display:none;">🔑 Key &nbsp; <span style="color:#ff6600;">🚪</span> Gate</span>
-                    <div style="margin-top:4px; color:#4a5878;">Swipe to move on mobile</div>
+                    <div style="margin-top:4px; color:#6e6e73;">Swipe to move on mobile</div>
                 </div>
             </div>
         </div>
@@ -2685,7 +2681,7 @@
                 <canvas id="dune-canvas" style="display:block; border:1px solid rgba(255,255,255,0.08); border-radius:8px; touch-action:none;"></canvas>
                 <div style="color:var(--text-soft); font-size:12px; text-align:center; line-height:1.8;">
                     <span style="color:var(--accent-strong);">Hold S / ↓</span> to dive &nbsp;|&nbsp; <span style="color:var(--accent-strong);">Release</span> to soar
-                    <div style="color:#4a5878; margin-top:2px;">Touch &amp; hold on mobile</div>
+                    <div style="color:#6e6e73; margin-top:2px;">Touch &amp; hold on mobile</div>
                 </div>
                 <button id="dune-newgame-btn" onclick="dune_reset()" style="display:none; background:transparent; border:2px solid var(--accent); color:var(--accent); padding:10px 32px; border-radius:6px; font-size:15px; font-weight:700; cursor:pointer; letter-spacing:1px;">New Game</button>
             </div>
@@ -2774,7 +2770,7 @@
                 <div id="ztd-main-row" style="display:flex;gap:8px;width:100%;align-items:flex-start;justify-content:center;">
 
                     
-                    <canvas id="ztd-canvas" style="border:1px solid var(--border-mid);border-radius:8px;box-shadow:0 0 20px rgba(0,212,255,0.08);display:block;cursor:crosshair;flex-shrink:0;max-width:calc(100% - 148px);"></canvas>
+                    <canvas id="ztd-canvas" style="border:1px solid var(--border-mid);border-radius:8px;box-shadow:0 0 20px rgba(255,255,255,0.06);display:block;cursor:crosshair;flex-shrink:0;max-width:calc(100% - 148px);"></canvas>
 
                     
                     <div id="ztd-sidebar" style="display:flex;flex-direction:column;gap:6px;width:136px;min-width:136px;flex-shrink:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;">
@@ -3235,24 +3231,7 @@
         function ztTpRawUrl(domain, file) {
             return ZTTP_RAW_BASE + "/" + encodeURIComponent(domain) + "/" + encodeURIComponent(file);
         }
-        function ztTpProxiedListing(wrap) {
-            return {
-                listDomain: function(domain) {
-                    return fetch(wrap(ZTTP_REPO_API + "/" + encodeURIComponent(domain)), { cache: 'no-store' })
-                        .then(function(res) {
-                            if (!res.ok) throw new Error('HTTP ' + res.status);
-                            return res.json();
-                        }).then(ztTpGhListingMap);
-                },
-                listTop: function() {
-                    return fetch(wrap(ZTTP_REPO_API), { cache: 'no-store' })
-                        .then(function(res) {
-                            if (!res.ok) throw new Error('HTTP ' + res.status);
-                            return res.json();
-                        }).then(ztTpGhListingMap);
-                }
-            };
-        }
+
         function ztTpMirror(name, rawBuild, listing) {
             var m = { name: name };
             if (listing) {
@@ -3306,28 +3285,19 @@
                 return 'https://raw.githack.com/HyperZTeam555/hyperzhubapps/main/ZTTPDomains/' + encodeURIComponent(domain) + '/' + encodeURIComponent(file);
             }, null),
             ztTpMirror('ghfast', function(domain, file) { return 'https://ghfast.top/' + ztTpRawUrl(domain, file); }, null),
-            ztTpMirror('gh-proxy', function(domain, file) { return 'https://gh-proxy.com/' + ztTpRawUrl(domain, file); }, null),
-            ztTpMirror('corsproxy', function(domain, file) {
-                return 'https://corsproxy.io/?' + encodeURIComponent(ztTpRawUrl(domain, file));
-            }, ztTpProxiedListing(function(u) { return 'https://corsproxy.io/?' + encodeURIComponent(u); })),
-            ztTpMirror('allorigins', function(domain, file) {
-                return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(ztTpRawUrl(domain, file));
-            }, ztTpProxiedListing(function(u) { return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); })),
-            ztTpMirror('codetabs', function(domain, file) {
-                return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(ztTpRawUrl(domain, file));
-            }, ztTpProxiedListing(function(u) { return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); })),
-            ztTpMirror('thingproxy', function(domain, file) {
-                return 'https://thingproxy.freeboard.io/fetch/' + ztTpRawUrl(domain, file);
-            }, ztTpProxiedListing(function(u) { return 'https://thingproxy.freeboard.io/fetch/' + u; }))
+            ztTpMirror('gh-proxy', function(domain, file) { return 'https://gh-proxy.com/' + ztTpRawUrl(domain, file); }, null)
         ];
 
-        function zwebProxyFetchText(targetUrl) {
-            return zwebFetchViaProxy(targetUrl, 0, zwebActiveProxies());
+        function zwebFetchTextDirect(targetUrl) {
+            return zwebFetchWithTimeout(targetUrl, 12000).then(function(res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.text();
+            });
         }
-        function zwebProxyFetchJson(targetUrl) {
-            return zwebProxyFetchText(targetUrl).then(function(text) {
+        function zwebFetchJsonDirect(targetUrl) {
+            return zwebFetchTextDirect(targetUrl).then(function(text) {
                 var parsed = JSON.parse(text);
-                if (!Array.isArray(parsed)) throw new Error('bad listing payload');
+                if (!Array.isArray(parsed)) throw new Error("bad listing payload");
                 return ztTpGhListingMap(parsed);
             });
         }
@@ -3352,7 +3322,7 @@
                 zwebIdbPut('indexes', { name: key, files: files, t: Date.now() });
                 return files;
             }).catch(function() {
-                return zwebProxyFetchJson(ZTTP_REPO_API + "/" + encodeURIComponent(domain)).then(function(files) {
+                return zwebFetchJsonDirect(ZTTP_REPO_API + "/" + encodeURIComponent(domain)).then(function(files) {
                     if (!files.length) throw new Error('proxy: empty listing');
                     zwebIdbPut('indexes', { name: key, files: files, t: Date.now() });
                     return files;
@@ -3381,7 +3351,7 @@
                 zwebAllDomainsPromise = null;
                 return files;
             }).catch(function(err) {
-                return zwebProxyFetchJson(ZTTP_REPO_API).then(function(files) {
+                return zwebFetchJsonDirect(ZTTP_REPO_API).then(function(files) {
                     if (!files.length) throw new Error('proxy: empty listing');
                     zwebIdbPut('indexes', { name: 'domains:top', files: files, t: Date.now() });
                     zwebAllDomainFiles = files;
@@ -3419,7 +3389,7 @@
                 zwebIdbPut('zttp', { key: cacheKey, h: result.content, base: baseUrl, t: Date.now() });
                 return result;
             }).catch(function() {
-                return zwebProxyFetchText(rawUrl).then(function(text) {
+                return zwebFetchTextDirect(rawUrl).then(function(text) {
                     if (!text || !text.trim()) throw new Error('proxy: empty content');
                     zwebIdbPut('zttp', { key: cacheKey, h: text, base: baseUrl, t: Date.now() });
                     return { content: text, baseUrl: baseUrl, cdn: 'proxy' };
@@ -3760,25 +3730,245 @@
             if (e.key === "Escape") { zwebCloseDomainList(); zwebCloseGithub(); }
         });
 
-        function zwebProxyQueryTarget(target) {
-            return encodeURI(String(target)).replace(/&/g, '%26').replace(/#/g, '%23');
-        }
-        function zwebProxyQueryUrl(base, target, encoded) {
-            base = String(base || HZP_PREFIX || '').replace(/\/+$/, '');
-            var payload = encoded ? hzVigEncodePath(target) : zwebProxyQueryTarget(target);
-            return base + '/?' + payload + '&encode=' + (encoded ? 'true' : 'false');
-        }
-        var ZWEB_PROXIES = [
-            { name: 'hyperzproxy',  direct: true, prefix: 'https://hyperzproxy.z04.workers.dev/', wrap: function(u){ return zwebProxyQueryUrl('https://hyperzproxy.z04.workers.dev/', u, false); } },
-            { name: 'zhyperproxy',  direct: true, prefix: 'https://zhp.z04.workers.dev/', wrap: function(u){ return zwebProxyQueryUrl('https://zhp.z04.workers.dev/', u, false); } },
-            { name: 'zproxymirror', direct: true, prefix: 'https://zpm.z04.workers.dev/', wrap: function(u){ return zwebProxyQueryUrl('https://zpm.z04.workers.dev/', u, false); } },
-            { name: 'znetwork',     direct: true, prefix: 'https://znetwork.z04.workers.dev/', wrap: function(u){ return zwebProxyQueryUrl('https://znetwork.z04.workers.dev/', u, false); } },
-            { name: 'zproxyupper',  direct: true, prefix: 'https://zprxm.z04.workers.dev/', wrap: function(u){ return zwebProxyQueryUrl('https://zprxm.z04.workers.dev/', u, false); } },
-            { name: 'corsproxy.io', wrap: function(u){ return 'https://corsproxy.io/?' + encodeURIComponent(u); } },
-            { name: 'allorigins',   wrap: function(u){ return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); } },
-            { name: 'codetabs',     wrap: function(u){ return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); } },
-            { name: 'thingproxy',   wrap: function(u){ return 'https://thingproxy.freeboard.io/fetch/' + u; } }
+        var ZWEB_SF_MIRRORS = [
+            "https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://cdn.jsdelivr.net/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.jsdelivr.net/combine/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.statically.io/gh/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://raw.statically.io/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://raw.githack.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://githack.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://github.com/HyperZTeam456/hyperzproxy/raw/main/HyperZProxy%20Single%20File.html",
+            "https://gitcdn.xyz/repo/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://gitcdn.link/cdn/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://jsdmirror.com/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://raw.gitmirror.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://ghproxy.com/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://gh-proxy.com/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://mirror.ghproxy.com/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://ghps.cc/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://gh.api.99988866.xyz/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://gcore.jsdelivr.net/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://fastly.jsdelivr.net/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://testingcf.jsdelivr.net/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsd.cdn.zzko.cn/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.jsdmirror.com/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.jsdelivr.ren/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsd.onmicrosoft.cn/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://quantil.jsdelivr.net/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://originfastly.jsdelivr.net/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.jsdelivr.us/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsdelivr.b-cdn.net/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsdelivr.codeqihan.com/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsd.proxy.aks.moe/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.jsdmirror.com/gh/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://cdn.jsdmirror.cn/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.onmicrosoft.cn/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsd.nmmsl.top/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsd.duolaa.top/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.bili33.top/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsdelivr.qaq.qa/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsdelivr.aby.pub/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsdelivr.topthink.com/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsd.yizex.cn/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://code.webcache.cn/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.jsdelivr.net.cn/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsdelivr.cdn.net/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://jsd-proxy.ygxz.in/gh/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://esm.sh/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.esm.sh/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://raw.esm.sh/gh/HyperZTeam456/hyperzproxy@main/HyperZProxy%20Single%20File.html",
+            "https://cdn.staticdelivr.com/gh/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://rawcdn.githack.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://ghproxy.net/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://github.moeyy.xyz/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://slink.ltd/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://hub.nuaa.cf/HyperZTeam456/hyperzproxy/raw/main/HyperZProxy%20Single%20File.html",
+            "https://hub.yzuu.cf/HyperZTeam456/hyperzproxy/raw/main/HyperZProxy%20Single%20File.html",
+            "https://raw.gitclone.com/HyperZTeam456/hyperzproxy/raw/main/HyperZProxy%20Single%20File.html",
+            "https://raw.sevencdn.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://kkgithub.com/HyperZTeam456/hyperzproxy/raw/main/HyperZProxy%20Single%20File.html",
+            "https://gh.rawdl.ir/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://raw.cdn.biliapi.net/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://ghproxy.jp/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html",
+            "https://ghproxy.kr/https://raw.githubusercontent.com/HyperZTeam456/hyperzproxy/main/HyperZProxy%20Single%20File.html"
         ];
+        var ZWEB_SF_MIN_BYTES = 300000;
+        var ZWEB_SF_FETCH_TIMEOUT = 9000;
+        var ZWEB_SF_MIRROR_KEY = "hyperzweb.sfMirror.v1";
+        var zwebSfText = "";
+        var zwebSfPatchedText = "";
+        var zwebSfBlobUrl = "";
+        var zwebSfOldBlobUrls = [];
+        var zwebSfMirror = "";
+        var zwebSfMirrorIndex = -1;
+        var zwebSfPromise = null;
+        var zwebSfState = "idle";
+        var zwebSfLastError = "";
+        var zwebSfTriedMirrors = [];
+        var zwebSfPatchReport = {};
+
+        function zwebFetchWithTimeout(u, ms) {
+            return new Promise(function(resolve, reject) {
+                var done = false;
+                var ctl = null;
+                try { ctl = new AbortController(); } catch (eA) { ctl = null; }
+                var timer = setTimeout(function() {
+                    if (done) return;
+                    done = true;
+                    try { if (ctl) ctl.abort(); } catch (eAb) {}
+                    reject(new Error("timeout"));
+                }, ms);
+                var opts = { cache: "no-store" };
+                if (ctl) opts.signal = ctl.signal;
+                fetch(u, opts).then(function(r) {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    resolve(r);
+                }, function(err) {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    reject(err);
+                });
+            });
+        }
+        function zwebSfSavedMirror() {
+            try { return localStorage.getItem(ZWEB_SF_MIRROR_KEY) || ""; } catch (e) { return ""; }
+        }
+        function zwebSfRememberMirror(url) {
+            if (!url) return;
+            try { localStorage.setItem(ZWEB_SF_MIRROR_KEY, url); } catch (e) {}
+        }
+        function zwebSfMirrorOrder() {
+            var order = ZWEB_SF_MIRRORS.slice();
+            var saved = zwebSfMirror || zwebSfSavedMirror();
+            var at = order.indexOf(saved);
+            if (at > 0) {
+                order.splice(at, 1);
+                order.unshift(saved);
+            }
+            return order;
+        }
+        function zwebSfIsValidSource(text) {
+            if (typeof text !== "string" || text.length < ZWEB_SF_MIN_BYTES) return false;
+            if (text.indexOf("PROXY_MARK") === -1) return false;
+            if (text.indexOf("EMBEDDED_WORKER_SOURCE") === -1) return false;
+            if (text.indexOf("HyperZProxy") === -1) return false;
+            if (text.indexOf("readLocationTarget") === -1) return false;
+            return true;
+        }
+        function zwebSfPatchForBlob(text) {
+            var out = String(text || "");
+            var applied = {};
+            function mark(name, before) {
+                if (out !== before) applied[name] = true;
+            }
+            var before;
+            before = out;
+            out = out.replace(/var LOCAL_WORKER_URL = new URL\('HyperZProxy\.js', location\.href\)\.href;/, "var LOCAL_WORKER_URL = location.protocol === 'blob:' ? '' : new URL('HyperZProxy.js', location.href).href;");
+            mark("localWorker", before);
+            before = out;
+            out = out.replace(/(async function hydrateModuleScripts\(\) \{\r?\n\s*if \(location\.protocol) !== 'file:'(\) return;)/, "$1 !== 'file:' && location.protocol !== 'blob:'$2");
+            mark("hydrate", before);
+            before = out;
+            out = out.split("if (documentMode && location.protocol === 'file:') {").join("if (documentMode && (location.protocol === 'file:' || location.protocol === 'blob:')) {");
+            mark("cleanHtml", before);
+            before = out;
+            out = out.replace(/if \(location\.protocol === 'file:'\) \{(\r?\n\s*)if \(window\.__hzLocalProxyAvailable && window\.__hzMakeProxyUrl\) \{/, "if (location.protocol === 'file:' || location.protocol === 'blob:') {$1if (window.__hzLocalProxyAvailable && window.__hzMakeProxyUrl) {");
+            mark("deferScript", before);
+            before = out;
+            out = out.split("if (location.protocol !== 'file:') continue;").join("if (location.protocol !== 'file:' && location.protocol !== 'blob:') continue;");
+            mark("observer", before);
+            before = out;
+            out = out.replace(/(var base = location\.protocol === 'file:')(\s*\?\s*\(window\.__hzLocalProxyAvailable \? window\.__hzLocalProxyBase : ''\)\s*:\s*location\.origin;)/, "var base = (location.protocol === 'file:' || location.protocol === 'blob:')$2");
+            mark("deferLink", before);
+            before = out;
+            out = out.replace(/(var ownBase = location\.protocol === 'file:')(\s*\?\s*\(window\.__hzLocalProxyAvailable \? window\.__hzLocalProxyBase : ''\)\s*:\s*location\.origin;)/, "var ownBase = (location.protocol === 'file:' || location.protocol === 'blob:')$2");
+            mark("ownBase", before);
+            before = out;
+            out = out.replace(/if \(location\.protocol === 'file:'\) return s;(\r?\n\s*)if \(window\.__hzFrameUrl\) return window\.__hzFrameUrl\(s\);/, "if (location.protocol === 'file:' || location.protocol === 'blob:') return s;$1if (window.__hzFrameUrl) return window.__hzFrameUrl(s);");
+            mark("captcha", before);
+            before = out;
+            out = out.replace(/var base = location\.protocol === 'file:' \? window\.__hzLocalProxyBase : location\.origin;/, "var base = (location.protocol === 'file:' || location.protocol === 'blob:') ? (window.__hzLocalProxyAvailable ? window.__hzLocalProxyBase : '') : location.origin;");
+            mark("writeUrl", before);
+            var required = ["localWorker", "hydrate", "cleanHtml", "deferScript", "observer", "deferLink", "ownBase", "captcha", "writeUrl"];
+            zwebSfPatchReport = applied;
+            for (var i = 0; i < required.length; i++) {
+                if (!applied[required[i]]) return "";
+            }
+            return out;
+        }
+        function zwebSfLoad() {
+            if (zwebSfPatchedText) return Promise.resolve(zwebSfPatchedText);
+            if (zwebSfPromise) return zwebSfPromise;
+            var order = zwebSfMirrorOrder();
+            var idx = 0;
+            zwebSfTriedMirrors = [];
+            zwebSfLastError = "";
+            zwebSfState = "loading";
+            var run = new Promise(function(resolve, reject) {
+                function step() {
+                    if (idx >= order.length) {
+                        zwebSfState = "failed";
+                        reject(new Error(zwebSfLastError || "all mirrors failed"));
+                        return;
+                    }
+                    var url = order[idx++];
+                    zwebSfMirror = url;
+                    zwebSfMirrorIndex = ZWEB_SF_MIRRORS.indexOf(url);
+                    zwebSfState = "trying";
+                    zwebFetchWithTimeout(url, ZWEB_SF_FETCH_TIMEOUT).then(function(res) {
+                        if (!res.ok) throw new Error("HTTP " + res.status);
+                        return res.text();
+                    }).then(function(text) {
+                        if (!zwebSfIsValidSource(text)) throw new Error("unexpected payload (" + (text ? text.length : 0) + " bytes)");
+                        var patched = zwebSfPatchForBlob(text);
+                        if (!patched) throw new Error("blob mode adaptation failed");
+                        zwebSfText = text;
+                        zwebSfPatchedText = patched;
+                        zwebSfMirror = url;
+                        zwebSfMirrorIndex = ZWEB_SF_MIRRORS.indexOf(url);
+                        zwebSfState = "ready";
+                        zwebSfRememberMirror(url);
+                        resolve(patched);
+                    }).catch(function(err) {
+                        zwebSfLastError = String(err && err.message || err);
+                        zwebSfTriedMirrors.push({ url: url, error: zwebSfLastError });
+                        step();
+                    });
+                }
+                step();
+            });
+            zwebSfPromise = run.catch(function(err) {
+                zwebSfPromise = null;
+                throw err;
+            });
+            return zwebSfPromise;
+        }
+        function zwebSfBlobFor(target) {
+            if (!zwebSfPatchedText) return "";
+            try {
+                if (zwebSfBlobUrl) {
+                    zwebSfOldBlobUrls.push(zwebSfBlobUrl);
+                    (function(old) {
+                        setTimeout(function() {
+                            try { URL.revokeObjectURL(old); } catch (eR) {}
+                            var at = zwebSfOldBlobUrls.indexOf(old);
+                            if (at !== -1) zwebSfOldBlobUrls.splice(at, 1);
+                        }, 20000);
+                    })(zwebSfBlobUrl);
+                }
+                zwebSfBlobUrl = URL.createObjectURL(new Blob([zwebSfPatchedText], { type: "text/html" }));
+                return zwebSfBlobUrl + "#" + String(target);
+            } catch (e) {
+                return "";
+            }
+        }
+        function zwebSfPrefetch() {
+            zwebSfLoad().catch(function() {});
+        }
 
         function zwebTrim(value) {
             return String(value || "").replace(/^\s+|\s+$/g, "");
@@ -3872,7 +4062,6 @@
         }
 
         var zwebLastAttempt = null;
-        var zwebLastProxyOrigin = "";
         var zwebLoadGen = 0;
         var zwebProxyMode = "on";
 
@@ -3886,18 +4075,12 @@
             var src = frame.getAttribute("src") || "";
             var hasSrc = !!src && src !== "about:blank" && src !== "about:srcdoc";
             var hasDoc = !!frame.getAttribute("srcdoc");
-            if (!hasSrc && !hasDoc && !currentTab._directWait && /^https?:\/\//i.test(url)) {
-                var liveUrl = url;
-                if (zwebProxyMode !== "off") {
-                    var direct = zwebDirectProxies();
-                    if (direct.length) {
-                        try { liveUrl = zwebDirectProxyUrl(direct[0], url); } catch (eD) {}
-                    }
+            if (!hasSrc && !hasDoc && /^https?:\/\//i.test(url)) {
+                if (zwebProxyMode === "on" && currentTab._proxyBlobUrl) {
+                    try { frame.src = currentTab._proxyBlobUrl; } catch (eOn) {}
+                } else if (zwebProxyMode === "off") {
+                    try { frame.src = url; } catch (eOff) {}
                 }
-                try {
-                    frame.removeAttribute("srcdoc");
-                    frame.src = liveUrl;
-                } catch (eS) {}
             }
             frame.style.display = "block";
             zwebShowHome(false);
@@ -3929,12 +4112,14 @@
         function zwebReload() {
             if (!currentTab || !currentTab.frame) return;
             var frame = currentTab.frame;
+            var target = zwebGetRealUrl();
             if (currentTab.reportedUrl) {
-                var real = zwebStripProxyPrefix(currentTab.reportedUrl);
-                if (real && real.indexOf('about:') !== 0) {
-                    loadTab(real);
-                    return;
-                }
+                var reported = zwebStripProxyPrefix(currentTab.reportedUrl);
+                if (/^https?:\/\//i.test(reported)) target = reported;
+            }
+            if (target && /^https?:\/\//i.test(target)) {
+                loadTab(target);
+                return;
             }
             if (frame.getAttribute('srcdoc')) {
                 var doc = frame.getAttribute('srcdoc');
@@ -3959,169 +4144,6 @@
             }
         }
 
-        var HZP_PREFIX = 'https://hyperzproxy.z04.workers.dev/';
-        var CP_PREFIX  = 'https://corsproxy.io/?';
-        var TP_PREFIX  = 'https://thingproxy.freeboard.io/fetch/';
-        var AO_PREFIX  = 'https://api.allorigins.win/raw?url=';
-
-        var ZWEB_RELAY_PREFIX = '/api/hyperzai/relay/';
-        var zwebFastestProxy = null;
-        function zwebFetchWithTimeout(u, ms) {
-            return new Promise(function(resolve, reject) {
-                var done = false;
-                var ctl = null;
-                try { ctl = new AbortController(); } catch (eA) { ctl = null; }
-                var timer = setTimeout(function() {
-                    if (done) return;
-                    done = true;
-                    try { if (ctl) ctl.abort(); } catch (eAb) {}
-                    reject(new Error('timeout'));
-                }, ms);
-                var opts = { cache: 'no-store' };
-                if (ctl) opts.signal = ctl.signal;
-                fetch(u, opts).then(function(r) {
-                    if (done) return;
-                    done = true;
-                    clearTimeout(timer);
-                    resolve(r);
-                }, function(err) {
-                    if (done) return;
-                    done = true;
-                    clearTimeout(timer);
-                    reject(err);
-                });
-            });
-        }
-        function zwebFastestEndpointCandidates() {
-            var seen = {};
-            var out = [];
-            function push(u) {
-                if (!u || seen[u]) return;
-                seen[u] = 1;
-                out.push(u);
-            }
-            if (location.protocol === 'http:' || location.protocol === 'https:') {
-                push(location.origin + '/api/hyperzai/proxy');
-            }
-            try {
-                var deploy = String(window.HZ_DEPLOY_BASE || '');
-                if (deploy.indexOf('http://') === 0 || deploy.indexOf('https://') === 0) {
-                    push(new URL('/api/hyperzai/proxy', deploy).href);
-                }
-            } catch (eD) {}
-            try {
-                var w = window.opener;
-                var hops = 0;
-                while (w && hops < 3) {
-                    hops++;
-                    var o = '';
-                    try { o = w.location.origin; } catch (eO) { o = ''; }
-                    if (o.indexOf('http://') === 0 || o.indexOf('https://') === 0) push(o + '/api/hyperzai/proxy');
-                    try { w = w.opener; } catch (eO2) { w = null; }
-                    if (w === window) w = null;
-                }
-            } catch (eO3) {}
-            try { push(new URL('api/hyperzai/proxy', document.baseURI).href); } catch (eB) {}
-            return out;
-        }
-        function zwebApiFastestProxy() {
-            var candidates = zwebFastestEndpointCandidates();
-            var i = 0;
-            function nxt() {
-                if (i >= candidates.length) return Promise.reject(new Error('no fastest proxy endpoint reachable'));
-                var u = candidates[i++];
-                return zwebFetchWithTimeout(u, 5000).then(function(r) {
-                    if (!r.ok) throw new Error('HTTP ' + r.status);
-                    return r.json();
-                }).then(function(j) {
-                    if (j && j.ok && typeof j.proxy === 'string' && (j.proxy.charAt(0) === '/' || j.proxy.indexOf('https://') === 0)) return j.proxy;
-                    throw new Error('bad fastest proxy payload');
-                }).catch(function() { return nxt(); });
-            }
-            return nxt();
-        }
-        function zwebMirrorLatency(p, rounds) {
-            var target = zwebProxyQueryUrl(p.prefix, 'https://duckduckgo.com/?hzp=' + Date.now() + Math.random().toString(36).slice(2), false);
-            var lat = [];
-            function once(n) {
-                if (n >= rounds) return Promise.resolve(lat);
-                var t0 = performance.now();
-                return zwebFetchWithTimeout(target, 6000).then(function() {
-                    lat.push(performance.now() - t0);
-                    return once(n + 1);
-                }).catch(function() {
-                    return once(rounds);
-                });
-            }
-            return once(0);
-        }
-        function zwebProbeFastestProxy() {
-            var mirrors = ZWEB_PROXIES.filter(function(p) { return p.prefix; });
-            if (!mirrors.length) return Promise.reject(new Error('no prefix proxies available'));
-            return Promise.all(mirrors.map(function(p) {
-                return zwebMirrorLatency(p, 2).then(function(lat) {
-                    if (!lat.length) return { p: p, avg: Infinity };
-                    var sum = lat.reduce(function(a, b) { return a + b; }, 0);
-                    return { p: p, avg: sum / lat.length };
-                });
-            })).then(function(rows) {
-                var best = null;
-                rows.forEach(function(r) {
-                    if (r.avg !== Infinity && (!best || r.avg < best.avg)) best = r;
-                });
-                if (!best) throw new Error('all proxies unreachable');
-                zwebFastestProxy = best.p.prefix;
-                return zwebFastestProxy;
-            });
-        }
-        function zwebRefreshFastestProxy() {
-            return zwebApiFastestProxy().then(function(proxy) {
-                zwebFastestProxy = proxy;
-            }).catch(function() {
-                return zwebProbeFastestProxy().catch(function() {});
-            });
-        }
-        zwebRefreshFastestProxy();
-        setInterval(zwebRefreshFastestProxy, 1800000);
-        function zwebUseQueryProxyBase(base) {
-            base = String(base || '').replace(/\/+$/, '');
-            return zwebIsHzpProxyPrefix(base) ||
-                /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(base);
-        }
-        function zwebWrapFastest(u) {
-            var base = zwebFastestProxy || HZP_PREFIX;
-            if (zwebUseQueryProxyBase(base)) return zwebProxyQueryUrl(base, u, false);
-            return base + String(u).replace(/^https?:\/\//i, '');
-        }
-        function zwebActiveProxies() {
-            var list = [];
-            if (zwebFastestProxy) {
-                list.push({
-                    name: 'fastest',
-                    prefix: zwebFastestProxy,
-                    direct: zwebIsHzpProxyPrefix(zwebFastestProxy),
-                    wrap: function(u) { return zwebWrapFastest(u); }
-                });
-            }
-            for (var i = 0; i < ZWEB_PROXIES.length; i++) {
-                if (zwebFastestProxy && ZWEB_PROXIES[i].prefix && ZWEB_PROXIES[i].prefix === zwebFastestProxy) continue;
-                if (zwebFastestProxy && ZWEB_PROXIES[i].name === 'hyperzproxy' && zwebFastestProxy.indexOf('hyperzproxy') !== -1) continue;
-                list.push(ZWEB_PROXIES[i]);
-            }
-            return list;
-        }
-        function zwebIsHzpProxyPrefix(prefix) {
-            return /^https:\/\/(?:hyperzproxy|zhp|zpm|znetwork|zprxm)\.z04\.workers\.dev\/?$/i.test(String(prefix || ''));
-        }
-        function zwebDirectProxies() {
-            return zwebActiveProxies().filter(function(p) { return !!(p && p.direct && p.wrap); });
-        }
-        function zwebDirectProxyUrl(proxy, target) {
-            if (proxy && proxy.prefix) {
-                return zwebProxyQueryUrl(proxy.prefix, target, false);
-            }
-            return proxy.wrap(target);
-        }
         var ZWEB_IDB_NAME = 'hyperzweb.cache';
         var ZWEB_IDB_VERSION = 1;
         var zwebIdbPromise = null;
@@ -4179,50 +4201,23 @@
         function zwebGetCachedPage(url) {
             return zwebIdbGet('pages', url).then(function(row) {
                 if (row && typeof row.h === 'string' && row.h && (!row.t || Date.now() - row.t < ZWEB_PAGECACHE_TTL)) {
-                    return { html: row.h, origin: typeof row.o === 'string' ? row.o : '' };
+                    return { html: row.h };
                 }
                 return null;
             });
         }
-        function zwebCachePage(url, html, proxyOrigin) {
+        function zwebCachePage(url, html) {
             if (!url || !html || html.length > ZWEB_PAGECACHE_MAX_ENTRY) return;
-            zwebIdbPut('pages', { url: url, h: html, o: proxyOrigin || '', t: Date.now() });
+            zwebIdbPut('pages', { url: url, h: html, t: Date.now() });
         }
-        function zwebInjectProxyOrigin(html, proxyOrigin) {
-            if (!proxyOrigin) return html;
-            var origin = JSON.stringify(String(proxyOrigin)).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
-            var script = '<script>self.__hzpOriginOverride=' + origin + ';<\/script>';
-            var head = /<head\b[^>]*>/i.exec(html);
-            if (head) {
-                var at = head.index + head[0].length;
-                return html.slice(0, at) + script + html.slice(at);
-            }
-            return script + html;
-        }
-        function zwebRenderFetchedHtml(url, html, proxyOrigin) {
+        function zwebRenderFetchedHtml(url, html) {
             if (!currentTab || !currentTab.frame) return;
             var injectedBase = '<base href="' + url.replace(/[^\/]+$/, "") + '">';
             currentTab.frame.removeAttribute("src");
             currentTab.frame.style.display = "block";
-            currentTab.frame.srcdoc = injectedBase + zwebInjectProxyOrigin(html, proxyOrigin);
+            currentTab.frame.srcdoc = injectedBase + html;
         }
-        function zwebIframeFallbackFetch(url) {
-            if (!currentTab || !currentTab.frame) return;
-            var gen = zwebLoadGen;
-            zwebShowLoading("FETCHING PAGE...");
-            var zwebList = zwebActiveProxies();
-            zwebFetchViaProxy(url, 0, zwebList, gen).then(function(html) {
-                if (gen !== zwebLoadGen) return;
-                if (!currentTab || !currentTab.frame) return;
-                zwebHideLoading();
-                zwebCachePage(url, html, zwebLastProxyOrigin);
-                zwebRenderFetchedHtml(url, html, zwebLastProxyOrigin);
-            }).catch(function(err) {
-                if (gen !== zwebLoadGen) return;
-                zwebLoadFromCache(url);
-            });
-        }
-        function zwebLoadFromCache(url, gen) {
+        function zwebLoadFromCache(url, gen, cause) {
             if (!currentTab || !currentTab.frame) return;
             if (typeof gen !== "number") gen = zwebLoadGen;
             zwebGetCachedPage(url).then(function(cached) {
@@ -4230,26 +4225,65 @@
                 if (!currentTab || !currentTab.frame) return;
                 if (!cached) {
                     var legacy = zwebLegacyCachedPage(url);
-                    if (legacy) cached = { html: legacy, origin: '' };
+                    if (legacy) cached = { html: legacy };
                 }
                 if (cached && cached.html) {
                     zwebHideLoading();
-                    zwebRenderFetchedHtml(url, cached.html, cached.origin);
+                    zwebRenderFetchedHtml(url, cached.html);
                     zwebShowLoading("SERVED FROM CACHE");
                     setTimeout(function() { if (gen === zwebLoadGen) zwebHideLoading(); }, 1600);
                     return;
                 }
                 zwebHideLoading();
-                zwebShowError('Unable to load "' + url + '" — all proxies failed and no cached copy is available.');
+                var detail = cause && cause.message ? ' (' + cause.message + ')' : '';
+                zwebShowError('Unable to load "' + url + '"' + detail + ' — direct fetch failed and no cached copy is available.');
             });
         }
 
+        function zwebIsSingleFileUrl(value) {
+            var s = String(value || '');
+            for (var i = 0; i < ZWEB_SF_MIRRORS.length; i++) {
+                if (s.indexOf(ZWEB_SF_MIRRORS[i]) === 0) return true;
+            }
+            return false;
+        }
+        function zwebExtractSingleFileTarget(value) {
+            var s = String(value == null ? '' : value).trim();
+            var isBlob = /^blob:/i.test(s);
+            var isSf = !isBlob && zwebIsSingleFileUrl(s);
+            if (!isBlob && !isSf) return '';
+            var h = s.indexOf('#');
+            var raw = '';
+            if (h !== -1) raw = s.slice(h + 1);
+            else if (isSf) {
+                var q = s.indexOf('?');
+                if (q !== -1) raw = s.slice(q + 1);
+            }
+            if (!raw) return '';
+            try { raw = decodeURIComponent(raw); } catch (e) {}
+            raw = raw.replace(/^(?:url|u|target)=/i, '');
+            var flag = /^(.*?)&encode=(?:true|false)$/i.exec(raw);
+            if (flag) raw = flag[1];
+            if (raw.charAt(0) === '/') raw = raw.slice(1);
+            if (/^(?:https?|wss?):\/\//i.test(raw)) return raw;
+            if (/^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}(?:[/:?#]|$)/i.test(raw)) return 'https://' + raw;
+            return '';
+        }
+        function zwebGetLiveProxyTarget() {
+            if (!currentTab || !currentTab.frame) return '';
+            try {
+                var w = currentTab.frame.contentWindow;
+                var t = w && w.__hzCurrentTarget;
+                if (typeof t === 'string' && /^https?:\/\//i.test(t)) return t;
+            } catch (e) {}
+            return '';
+        }
         function zwebGetRealUrl() {
             if (!currentTab || !currentTab.frame) return null;
             var frame = currentTab.frame;
-            if (currentTab.reportedUrl) {
-                return currentTab.reportedUrl;
-            }
+            var live = zwebGetLiveProxyTarget();
+            if (live) return live;
+            if (currentTab.reportedUrl) return currentTab.reportedUrl;
             if (frame.getAttribute('srcdoc')) {
                 return (currentTab.url && currentTab.url !== 'New Tab') ? currentTab.url : null;
             }
@@ -4257,55 +4291,18 @@
                 if (frame.contentWindow && frame.contentWindow.location) {
                     var loc = frame.contentWindow.location.href;
                     if (loc && loc !== 'about:blank' && loc !== 'about:srcdoc') {
-                        return loc;
+                        var locTarget = zwebExtractSingleFileTarget(loc);
+                        if (locTarget) return locTarget;
+                        if (!/^blob:/i.test(loc)) return loc;
                     }
                 }
             } catch(e) {}
             if (frame.src && frame.src !== 'about:blank') {
-                return frame.src;
+                var srcTarget = zwebExtractSingleFileTarget(frame.src);
+                if (srcTarget) return srcTarget;
+                if (!/^blob:/i.test(frame.src)) return frame.src;
             }
             return (currentTab.url && currentTab.url !== 'New Tab') ? currentTab.url : null;
-        }
-
-        function zwebUnwrapProxyQuery(rest) {
-            var value = String(rest == null ? '' : rest);
-            if (value.charAt(0) !== '?') return '';
-            var raw = value.slice(1);
-            if (!raw) return '';
-            var encoded = false, targetRaw = raw;
-            var flagRe = /(?:^|&)encode=(true|false)(?:&|$)/ig;
-            var flag = null, m;
-            while ((m = flagRe.exec(raw))) flag = m;
-            if (flag) {
-                encoded = String(flag[1]).toLowerCase() === 'true';
-                targetRaw = raw.slice(0, flag.index);
-            }
-            var pm = /^(?:url|u|target)=([\s\S]*)$/i.exec(targetRaw);
-            if (pm) targetRaw = pm[1];
-            if (!targetRaw) return '';
-            var decoded = targetRaw;
-            try { decoded = decodeURIComponent(targetRaw); } catch (e) {}
-            if (encoded) {
-                try { decoded = hzVigDecodePath(decoded); } catch (e) { decoded = ''; }
-            }
-            if (!decoded) return '';
-            decoded = zwebNormalizeUnwrappedTarget(decoded);
-            if (/^(?:https?|wss?):\/\//i.test(decoded)) return decoded;
-            return '';
-        }
-        function zwebDecodeEncodedTarget(raw) {
-            var value = String(raw == null ? '' : raw);
-            if (!value) return '';
-            var queryTarget = zwebUnwrapProxyQuery(value);
-            if (queryTarget) return queryTarget;
-            var q = value.indexOf('?');
-            if (q === -1 || !/[?&]encode=true(?:&|$)/i.test(value.substring(q))) return '';
-            var path = value.substring(0, q);
-            try {
-                var decoded = hzVigDecodePath(path);
-                if (decoded && /^(?:https?|wss?):\/\//i.test(decoded)) return decoded;
-            } catch (e) {}
-            return '';
         }
         function zwebNormalizeUnwrappedTarget(value) {
             value = zwebTrim(value).replace(/^\/+/, '');
@@ -4315,111 +4312,20 @@
             if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return value;
             return 'https://' + value;
         }
-        function zwebUnwrapProxyRest(rest) {
-            rest = String(rest || '');
-            var decoded = zwebDecodeEncodedTarget(rest);
-            if (decoded) return decoded;
-            rest = rest.replace(/^\/+/, '');
-            if (/^proxy\//i.test(rest)) rest = rest.substring(6);
-            if (!rest) return '';
-            return zwebNormalizeUnwrappedTarget(rest);
-        }
         function zwebStripProxyPrefix(url) {
             if (!url) return '';
             var value = String(url);
+            var sfTarget = zwebExtractSingleFileTarget(value);
+            if (sfTarget) return sfTarget;
             var proxyPath = /^\/proxy\/(.+)$/i.exec(value);
-            if (proxyPath) return zwebUnwrapProxyRest(proxyPath[1]);
-            if (value.indexOf(ZWEB_RELAY_PREFIX) === 0) {
-                return zwebUnwrapProxyRest(value.substring(ZWEB_RELAY_PREFIX.length));
-            }
-            var prefixes = [];
-            if (zwebFastestProxy) prefixes.push(zwebFastestProxy);
-            for (var zp = 0; zp < ZWEB_PROXIES.length; zp++) {
-                var zpPre = ZWEB_PROXIES[zp].prefix;
-                if (zpPre && prefixes.indexOf(zpPre) === -1) prefixes.push(zpPre);
-            }
-            if (HZP_PREFIX && prefixes.indexOf(HZP_PREFIX) === -1) prefixes.push(HZP_PREFIX);
-            for (var pi = 0; pi < prefixes.length; pi++) {
-                if (value.indexOf(prefixes[pi]) === 0) {
-                    return zwebUnwrapProxyRest(value.substring(prefixes[pi].length));
-                }
-            }
-            if (value.indexOf(CP_PREFIX) === 0) {
-                try { return zwebNormalizeUnwrappedTarget(decodeURIComponent(value.substring(CP_PREFIX.length))); }
-                catch(e) { return zwebNormalizeUnwrappedTarget(value.substring(CP_PREFIX.length)); }
-            }
-            if (value.indexOf(TP_PREFIX) === 0) {
-                return zwebUnwrapProxyRest(value.substring(TP_PREFIX.length));
-            }
-            if (value.indexOf(AO_PREFIX) === 0) {
-                try { return zwebNormalizeUnwrappedTarget(decodeURIComponent(value.substring(AO_PREFIX.length))); }
-                catch(e) { return zwebNormalizeUnwrappedTarget(value.substring(AO_PREFIX.length)); }
-            }
+            if (proxyPath) return zwebNormalizeUnwrappedTarget(proxyPath[1]);
             return value;
         }
         function zwebUnwrapProxyTarget(url) {
             var value = zwebTrim(url);
             if (!value) return '';
-            var stripped = zwebStripProxyPrefix(value);
-            if (stripped && stripped !== value && /^(?:https?|wss?):\/\//i.test(stripped)) return stripped;
-            return value;
+            return zwebStripProxyPrefix(value);
         }
-
-        window.addEventListener("message", function(e) {
-            if (!e || !e.data) return;
-            if (typeof e.data.type !== "string") return;
-            var sourceTab = null;
-            for (var i = 0; i < tabs.length; i++) {
-                var t = tabs[i];
-                if (t.frame && t.frame.contentWindow === e.source) {
-                    sourceTab = t;
-                    break;
-                }
-            }
-            if (e.data.type === "hzp-urlchange") {
-                var reported = (typeof e.data.real === "string" && e.data.real) ? e.data.real : e.data.url;
-                if (typeof reported !== "string" || !reported) return;
-                if (!e.data.real && typeof e.data.url === "string") {
-                    var fromProxyUrl = zwebStripProxyPrefix(e.data.url);
-                    if (fromProxyUrl && fromProxyUrl !== e.data.url) reported = fromProxyUrl;
-                }
-                if (!/^(?:https?|wss?):\/\//i.test(reported) && reported.indexOf("zproxy://") !== 0) return;
-                if (sourceTab) {
-                    sourceTab.reportedUrl = reported;
-                    if (sourceTab._directWait && sourceTab._directWait.gen === zwebLoadGen) {
-                        var directWait = sourceTab._directWait;
-                        var hostMatches = true;
-                        if (directWait.host) {
-                            try {
-                                hostMatches = new URL(reported).hostname.replace(/^www\./i, "").toLowerCase() === directWait.host;
-                            } catch (eHost) { hostMatches = false; }
-                        }
-                        if (hostMatches) {
-                            sourceTab._directWait = null;
-                            directWait.resolve(reported);
-                        }
-                    }
-                }
-                return;
-            }
-            if (e.data.type === "hzp-subscribed") {
-                if (sourceTab) sourceTab.subscribed = true;
-                return;
-            }
-        });
-
-        function zwebSubscribeTab(tab) {
-            if (!tab || !tab.frame) return;
-            try {
-                tab.frame.contentWindow.postMessage({type: "hzp-subscribe"}, "*");
-            } catch(e) {}
-        }
-
-        setInterval(function() {
-            for (var i = 0; i < tabs.length; i++) {
-                zwebSubscribeTab(tabs[i]);
-            }
-        }, 50);
 
         var zwebUrlTrackerInterval = null;
         function zwebStartUrlTracker() {
@@ -4433,22 +4339,20 @@
                 var home = document.getElementById("zweb-home");
                 if (home && !home.classList.contains("hidden")) return;
 
-                var realUrl = currentTab.reportedUrl;
-                if (!realUrl) {
-                    realUrl = zwebGetRealUrl();
-                }
+                var live = zwebGetLiveProxyTarget();
+                if (live && currentTab.reportedUrl !== live) currentTab.reportedUrl = live;
+                var realUrl = live || currentTab.reportedUrl || zwebGetRealUrl();
                 if (!realUrl) return;
                 var stripped = zwebStripProxyPrefix(realUrl);
                 if (!stripped) return;
+                if (!/^(?:https?|zttp):\/\//i.test(stripped)) return;
 
                 var displayUrl;
                 if (zwebProxyMode === "on") {
                     if (stripped.indexOf("http://")===0||stripped.indexOf("https://")===0) {
                         displayUrl = stripped.replace(/^https?:\/\//i, '');
-                    } else if (stripped.indexOf('zproxy://')===0) {
-                        displayUrl = stripped;
                     } else {
-                        displayUrl = 'zproxy://' + stripped;
+                        displayUrl = stripped;
                     }
                 } else {
                     displayUrl = stripped;
@@ -4456,6 +4360,10 @@
 
                 if (urlInput.value !== displayUrl) {
                     urlInput.value = displayUrl;
+                }
+                if (/^https?:\/\//i.test(stripped) && currentTab.url !== stripped) {
+                    currentTab.url = stripped;
+                    zwebSetTabLabel(currentTab, stripped.replace(/^https?:\/\//i, ''));
                 }
             }, 50); 
         }
@@ -4512,6 +4420,23 @@
             } catch (e) { return false; }
         }
 
+        var zwebCoepCredentialless = false;
+        function zwebDetectCoepCredentialless() {
+            try {
+                fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' }).then(function(res) {
+                    var v = String(res.headers.get('cross-origin-embedder-policy') || '').toLowerCase();
+                    zwebCoepCredentialless = v === 'credentialless';
+                }).catch(function() {});
+            } catch (e) {}
+        }
+        function zwebSyncFrameCredentialless(frame) {
+            if (!frame) return;
+            var want = zwebProxyMode === 'off' && zwebCoepCredentialless;
+            var has = frame.hasAttribute('credentialless');
+            if (want && !has) frame.setAttribute('credentialless', '');
+            else if (!want && has) frame.removeAttribute('credentialless');
+        }
+
         function loadTab(url) {
             if (!currentTab) return;
             var gen = ++zwebLoadGen;
@@ -4527,20 +4452,15 @@
             zwebHideError();
             var hs = document.getElementById('hyperzsearch');
             if (hs) hs.style.display = 'none';
-            zwebLastProxyOrigin = "";
-            if (targetTab._directWait) {
-                var staleWait = targetTab._directWait;
-                targetTab._directWait = null;
-                try { staleWait.reject(new Error('skipped')); } catch (eW) {}
-            }
             targetTab.reportedUrl = null;
-            targetTab.subscribed = false;
+            targetTab._proxyBlobUrl = '';
             document.getElementById("zweb-url").value = url;
             targetTab.url = url;
 
             zwebSetTabLabel(targetTab, url.replace(/^https?:\/\//i, ''));
             zwebLastAttempt = { proxyUrl: url };
 
+            zwebSyncFrameCredentialless(targetTab.frame);
             targetTab.frame.style.display = "none";
             try { targetTab.frame.removeAttribute("srcdoc"); } catch (eClearDoc) {}
             try { targetTab.frame.src = "about:blank"; } catch (eClearSrc) {}
@@ -4551,7 +4471,7 @@
             }
 
             if (zwebProxyMode === "on") {
-                zwebShowLoading("LOADING VIA PROXY...");
+                zwebShowLoading("LOADING VIA HYPERZPROXY...");
                 zwebLoadProxiedIframe(url, gen).then(function(result) {
                     if (gen !== zwebLoadGen) return;
                     if (!targetTab || !targetTab.frame) return;
@@ -4561,140 +4481,96 @@
                         zwebHideError();
                         targetTab.frame.style.display = "block";
                     }
-                }).catch(function() {
+                }).catch(function(err) {
                     if (gen !== zwebLoadGen) return;
                     if (!targetTab || !targetTab.frame) return;
-                    zwebShowLoading("FETCHING PAGE...");
-                    zwebFetchViaProxy(url, 0, zwebActiveProxies(), gen).then(function(html) {
-                        if (gen !== zwebLoadGen) return;
-                        if (!targetTab || !targetTab.frame) return;
-                        zwebHideLoading();
-                        zwebCachePage(url, html, zwebLastProxyOrigin);
-                        zwebRenderFetchedHtml(url, html, zwebLastProxyOrigin);
-                    }).catch(function(err) {
-                        if (gen !== zwebLoadGen) return;
-                        zwebLoadFromCache(url, gen);
-                    });
+                    if (err && err.message === 'skipped') return;
+                    zwebHideLoading();
+                    var detail = err && err.message ? ' (' + err.message + ')' : '';
+                    zwebShowError('HyperZProxy Single File could not be loaded from any mirror' + detail + '. Check your connection, then retry.');
                 });
                 return;
             }
 
-            zwebShowLoading("FETCHING (NO PROXY)...");
-
-            var zwebList = zwebActiveProxies();
-            var startIdx = zwebList.length;
-            zwebFetchViaProxy(url, startIdx, zwebList, gen).then(function(html) {
+            zwebShowLoading("FETCHING (SEMI: DIRECT)...");
+            zwebFetchDirectText(url, gen).then(function(html) {
                 if (gen !== zwebLoadGen) return;
                 if (!targetTab || !targetTab.frame) return;
                 zwebHideLoading();
-                zwebCachePage(url, html, zwebLastProxyOrigin);
-                zwebRenderFetchedHtml(url, html, zwebLastProxyOrigin);
+                zwebCachePage(url, html);
+                zwebRenderFetchedHtml(url, html);
             }).catch(function(err) {
                 if (gen !== zwebLoadGen) return;
-                zwebLoadFromCache(url, gen);
+                if (!targetTab || !targetTab.frame) return;
+                if (err && err.message === 'skipped') return;
+                zwebLoadFromCache(url, gen, err);
             });
         }
 
         function zwebLoadProxiedIframe(target, gen) {
             return new Promise(function(resolve, reject) {
-                var list = zwebDirectProxies().slice(0, 3);
-                if (!list.length) {
-                    reject(new Error('no direct proxy available'));
-                    return;
+                var tab = currentTab;
+                if (!tab || !tab.frame) { reject(new Error('no frame')); return; }
+                var frame = tab.frame;
+                var settled = false;
+                var started = false;
+                var hardTimer = null;
+                function cleanup() {
+                    try { frame.removeEventListener('load', onLoad); } catch (eL) {}
+                    try { frame.removeEventListener('error', onError); } catch (eE) {}
+                    if (hardTimer) { clearTimeout(hardTimer); hardTimer = null; }
                 }
-                var index = 0;
-                function next() {
-                    if (gen !== zwebLoadGen) { reject(new Error('skipped')); return; }
-                    if (index >= list.length) { reject(new Error('direct proxy failed')); return; }
-                    attempt(list[index++]).then(resolve, next);
+                function finish() {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    resolve({ real: target });
                 }
-                function attempt(proxy) {
-                    return new Promise(function(res, rej) {
-                        if (!currentTab || !currentTab.frame) { rej(new Error('no frame')); return; }
-                        var tab = currentTab;
-                        var frame = tab.frame;
-                        var expected = zwebDirectProxyUrl(proxy, target);
-                        var settled = false;
-                        var started = false;
-                        var loadSeen = false;
-                        var graceTimer = null;
-                        var hardTimer = null;
-                        var waitHost = "";
-                        try { waitHost = new URL(target).hostname.replace(/^www\./i, "").toLowerCase(); } catch (eW) {}
-                        var wait = {
-                            gen: gen,
-                            host: waitHost,
-                            resolve: function(real) { finish(real); },
-                            reject: function(err) { fail(err); }
-                        };
-                        function cleanup() {
-                            try { frame.removeEventListener('load', onLoad); } catch (eL) {}
-                            try { frame.removeEventListener('error', onError); } catch (eE) {}
-                            if (graceTimer) { clearTimeout(graceTimer); graceTimer = null; }
-                            if (hardTimer) { clearTimeout(hardTimer); hardTimer = null; }
-                            if (tab._directWait === wait) tab._directWait = null;
-                        }
-                        function finish(real) {
+                function fail(err) {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(err || new Error('proxy document failed'));
+                }
+                function onLoad() {
+                    if (settled || !started) return;
+                    if (gen !== zwebLoadGen) { fail(new Error('skipped')); return; }
+                    var attr = '';
+                    try { attr = frame.getAttribute('src') || ''; } catch (eA) {}
+                    if (!attr || attr.indexOf('blob:') !== 0) return;
+                    finish();
+                }
+                function onError() { fail(new Error('proxy document error')); }
+                zwebSfLoad().then(function() {
+                    if (settled) return;
+                    if (gen !== zwebLoadGen) { fail(new Error('skipped')); return; }
+                    if (!tab.frame) { fail(new Error('no frame')); return; }
+                    var live = zwebSfBlobFor(target);
+                    if (!live) { fail(new Error('blob document unavailable')); return; }
+                    tab._proxyBlobUrl = live;
+                    frame.style.display = 'block';
+                    try { frame.removeAttribute('srcdoc'); } catch (eR) {}
+                    setTimeout(function() {
+                        if (settled) return;
+                        if (gen !== zwebLoadGen) { fail(new Error('skipped')); return; }
+                        frame.addEventListener('load', onLoad);
+                        frame.addEventListener('error', onError);
+                        started = true;
+                        try { frame.src = live; } catch (eS) { fail(eS); return; }
+                        hardTimer = setTimeout(function() {
                             if (settled) return;
-                            settled = true;
-                            cleanup();
-                            res({ real: real || '', proxy: proxy });
-                        }
-                        function fail(err) {
-                            if (settled) return;
-                            settled = true;
-                            cleanup();
-                            rej(err || new Error('direct proxy failed'));
-                        }
-                        function verifySilentLoad() {
-                            if (settled) return;
-                            graceTimer = setTimeout(function() {
-                                if (!settled) finish('');
-                            }, 5000);
-                            fetch(expected, { method: 'HEAD', cache: 'no-store', credentials: 'omit' }).then(function(res) {
-                                if (settled) return;
-                                var ct = String(res.headers.get('content-type') || '').toLowerCase();
-                                if (ct.indexOf('text/html') !== -1) {
-                                    fail(new Error('proxy returned html without a client'));
-                                    return;
-                                }
-                                finish('');
-                            }).catch(function() {
-                                if (!settled) finish('');
-                            });
-                        }
-                        function onLoad() {
-                            if (settled || !started || gen !== zwebLoadGen) return;
+                            var ready = false;
                             try {
-                                var attr = frame.getAttribute('src') || '';
-                                if (!attr || attr === 'about:blank') return;
-                                if (frame.contentWindow && frame.contentWindow.location && frame.contentWindow.location.href === 'about:blank') return;
-                            } catch (eC) {}
-                            loadSeen = true;
-                            if (!graceTimer) graceTimer = setTimeout(verifySilentLoad, 2500);
-                        }
-                        function onError() {
-                            if (!settled) fail(new Error('iframe error'));
-                        }
-                        tab._directWait = wait;
-                        try { frame.removeAttribute('srcdoc'); } catch (eR) {}
-                        try { frame.src = 'about:blank'; } catch (eB) {}
-                        setTimeout(function() {
-                            if (settled) return;
-                            if (gen !== zwebLoadGen) { fail(new Error('skipped')); return; }
-                            frame.addEventListener('load', onLoad);
-                            frame.addEventListener('error', onError);
-                            started = true;
-                            try { frame.src = expected; } catch (eS) { fail(eS); return; }
-                            hardTimer = setTimeout(function() {
-                                if (settled) return;
-                                if (loadSeen) return;
-                                fail(new Error('timeout'));
-                            }, 12000);
-                        }, 30);
-                    });
-                }
-                next();
+                                var w = frame.contentWindow;
+                                ready = !!(w && (w.__hzCurrentTarget || w.__hzWorker));
+                            } catch (eW) {}
+                            if (ready) finish();
+                            else fail(new Error('proxy document timed out'));
+                        }, 15000);
+                    }, 30);
+                }).catch(function(err) {
+                    fail(err);
+                });
             });
         }
 
@@ -4732,7 +4608,7 @@
                 settled = true;
                 clearTimeout(timeoutTimer);
                 cleanup();
-                zwebShowError('Unable to load "' + url + '" — all proxies, direct fetch, and direct load failed.');
+                zwebShowError('Unable to load "' + url + '" directly.');
             }
             function cleanup() {
                 frame.removeEventListener('load', onLoad);
@@ -4744,50 +4620,16 @@
             frame.src = url;
         }
 
-        function zwebProxyOriginOf(url) {
-            try {
-                var abs = new URL(url, location.href);
-                if (abs.origin !== location.origin) return abs.origin;
-            } catch (e) {}
-            return "";
-        }
-        async function zwebFetchViaProxy(targetUrl, idx, list, gen) {
-            list = list || ZWEB_PROXIES;
-            if (typeof gen !== "number") gen = zwebLoadGen;
-            if (gen !== zwebLoadGen) throw new Error("skipped");
-            if (idx === 0) zwebLastProxyOrigin = "";
-            if (idx > list.length) {
-                throw new Error('Unable to load "' + targetUrl + '" via fetch.');
-            }
-
-            var isDirect = idx === list.length;
-            if (isDirect) zwebShowLoading("FETCHING DIRECTLY (NO PROXY)...");
-            else if (idx === 0) zwebShowLoading("FETCHING PAGE...");
-            else zwebShowLoading("RETRYING (" + list[idx].name + ")...");
-
-            try {
-                var fetchUrl = isDirect ? targetUrl : list[idx].wrap(targetUrl);
-                var res = await zwebFetchWithTimeout(fetchUrl, 12000);
-                if (gen !== zwebLoadGen) throw new Error("skipped");
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                var html = await res.text();
-                var trimmed = html.trim();
-                if (!trimmed) throw new Error("Empty response");
-
-                var lowerSnippet = trimmed.slice(0, 800).toLowerCase();
-                if (fetchUrl.indexOf(ZWEB_RELAY_PREFIX) === 0 && lowerSnippet.indexOf('{"ok":false') === 0) throw new Error("relay error");
-                var blocked = (lowerSnippet.indexOf('access denied') !== -1 ||
-                    lowerSnippet.indexOf('blocked') !== -1 ||
-                    (lowerSnippet.indexOf('error') !== -1 && lowerSnippet.indexOf('forbidden') !== -1));
-                if (blocked) throw new Error("Proxy blocked the request");
-
-                zwebLastProxyOrigin = isDirect ? "" : zwebProxyOriginOf(fetchUrl);
+        function zwebFetchDirectText(targetUrl, gen) {
+            return zwebFetchWithTimeout(targetUrl, 12000).then(function(res) {
+                if (gen !== zwebLoadGen) throw new Error('skipped');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.text();
+            }).then(function(html) {
+                if (gen !== zwebLoadGen) throw new Error('skipped');
+                if (!String(html || '').trim()) throw new Error('Empty response');
                 return html;
-            } catch (e) {
-                if (gen !== zwebLoadGen) throw new Error("skipped");
-                if (isDirect) throw e;
-                return zwebFetchViaProxy(targetUrl, idx + 1, list, gen);
-            }
+            });
         }
 
         function loadZttp(input, fallbackInput, fallbackMode) {
@@ -4916,6 +4758,14 @@
                 return;
             }
 
+            if (/^blob:/i.test(q)) {
+                var blobTarget = zwebExtractSingleFileTarget(q);
+                if (blobTarget) {
+                    loadTab(blobTarget);
+                    return;
+                }
+            }
+
             if (q.indexOf('zttp://')===0) {
                 loadZttp(q, q, "search");
                 return;
@@ -4935,56 +4785,6 @@
             zwebDoSearch(q);
         }
 
-        var HZ_VIG_KEY = 'HyperZHubKey1600';
-        var HZ_VIG_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-        function hzVigShift(s, key, dir) {
-            var A = HZ_VIG_ALPHABET, AL = A.length, out = '', i, ai, ki;
-            for (i = 0; i < s.length; i++) {
-                ai = A.indexOf(s.charAt(i));
-                if (ai < 0) { out += s.charAt(i); continue; }
-                ki = A.indexOf(key.charAt(i % key.length));
-                out += dir ? A[(ai + ki) % AL] : A[(ai - ki + AL) % AL];
-            }
-            return out;
-        }
-        function hzVigEncodePath(url) {
-            var bytes = [];
-            try { bytes = Array.from(new TextEncoder().encode(String(url))); }
-            catch (eT) {
-                var us = unescape(encodeURIComponent(String(url)));
-                for (var i = 0; i < us.length; i++) bytes.push(us.charCodeAt(i));
-            }
-            var bin = '', CH = 0x8000;
-            for (var j = 0; j < bytes.length; j += CH) bin += String.fromCharCode.apply(null, bytes.slice(j, j + CH));
-            var b64u = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-            return hzVigShift(b64u, HZ_VIG_KEY, true);
-        }
-        function hzVigDecodePath(value) {
-            var s = hzVigShift(String(value == null ? '' : value), HZ_VIG_KEY, false);
-            s = s.replace(/-/g, '+').replace(/_/g, '/');
-            while (s.length % 4) s += '=';
-            try {
-                var bin = atob(s);
-                try {
-                    var bytes = new Uint8Array(bin.length);
-                    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-                    return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
-                } catch (eD) { return bin; }
-            } catch (e) { return ''; }
-        }
-        function zwebEncodedProxyUrl(target) {
-            var base = (zwebFastestProxy && zwebFastestProxy.indexOf('http') === 0) ? zwebFastestProxy : HZP_PREFIX;
-            if (zwebUseQueryProxyBase(base)) return zwebProxyQueryUrl(base, target, true);
-            base = String(base).replace(/\/+$/, '') + '/';
-            return base + hzVigEncodePath(target) + '?encode=true';
-        }
-        function hzWebProxyEncoding() {
-            try {
-                var v = localStorage.getItem('hyperzhub.proxyEncoding');
-                if (v !== null) return v === '1';
-            } catch (e) {}
-            return true;
-        }
         function zwebOpenInNewTab() {
             var q = zwebTrim(document.getElementById("zweb-url").value);
             var target = null;
@@ -5001,17 +4801,9 @@
                 }
             }
             if (!target) return;
-            if (hzWebProxyEncoding()) {
-                window.open(zwebEncodedProxyUrl(target), '_blank');
-            } else {
-                var plainBase = (zwebFastestProxy && zwebFastestProxy.indexOf('http') === 0) ? zwebFastestProxy : HZP_PREFIX;
-                if (zwebUseQueryProxyBase(plainBase)) {
-                    window.open(zwebProxyQueryUrl(plainBase, target, false), '_blank');
-                } else {
-                    plainBase = String(plainBase).replace(/\/+$/, '') + '/';
-                    window.open(plainBase + target.replace(/^https?:\/\//i, ''), '_blank');
-                }
-            }
+            createTab();
+            document.getElementById("zweb-url").value = target;
+            loadTab(target);
         }
         document.getElementById("zweb-url").addEventListener("focus", function() {
             this.select();
@@ -5025,7 +4817,9 @@
 
         createTab();
         zwebStartUrlTracker();
-        zwebPreloadZttpDomains(); 
+        zwebDetectCoepCredentialless();
+        zwebSfPrefetch();
+        zwebPreloadZttpDomains();
         var zwebHomeInput = document.getElementById("zweb-home-input");
         if (zwebHomeInput) {
             zwebHomeInput.onkeydown = function(e) {
@@ -5152,9 +4946,11 @@
         }
 
         function zwebFaviconUrl(url) {
-            var host = String(url || '').replace(/^https?:\/\//i, '').split(/[\/?#]/)[0];
-            return zwebProxyQueryUrl(HZP_PREFIX, 'https://' + host + '/favicon.ico', false);
-
+            var src = String(url || '');
+            var host = src.replace(/^https?:\/\//i, '').split(/[\/?#]/)[0];
+            if (!host) return '';
+            var scheme = /^http:\/\//i.test(src) ? 'http' : 'https';
+            return scheme + '://' + host + '/favicon.ico';
         }
 
         function zwebRenderBookmarks() {
@@ -7011,7 +6807,7 @@
             document.getElementById("hyperzsearch").style.display = "block";
 
             var resultsBox = document.getElementById("hyperzsearch-results");
-            resultsBox.innerHTML = "<p style='color:#a9b3d9;'>Searching Wikipedia for: <b>" + query + "</b>...</p>";
+            resultsBox.innerHTML = "<p style='color:#9a9a9a;'>Searching Wikipedia for: <b>" + query + "</b>...</p>";
 
             var url = "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
                       encodeURIComponent(query) +
@@ -7039,14 +6835,14 @@
                                 var pageURL = "https://en.wikipedia.org/wiki/" + encodeURIComponent(title);
 
                                 html +=
-                                    "<div style='margin-bottom:20px; padding:12px; border:1px solid rgba(255,255,255,0.08); border-radius:12px; background:rgba(10,10,10,0.45);'>" +
-                                        "<div style='font-size:18px; color:#00e0ff; cursor:pointer;' onclick='openZWebTab(\"" + pageURL + "\")'>" +
+                                    "<div style='margin-bottom:20px; padding:12px; border:1px solid rgba(255,255,255,0.10); border-radius:12px; background:rgba(18,18,18,0.94);'>" +
+                                        "<div style='font-size:18px; color:#fff; cursor:pointer;' onclick='openZWebTab(\"" + pageURL + "\")'>" +
                                             title +
                                         "</div>" +
-                                        "<div style='color:#a9b3d9; margin:6px 0;'>" +
+                                        "<div style='color:#9a9a9a; margin:6px 0;'>" +
                                             snippet +
                                         "</div>" +
-                                        "<div style='color:#00b4ff; font-size:13px; cursor:pointer;' onclick='openZWebTab(\"" + pageURL + "\")'>" +
+                                        "<div style='color:#bdbdbd; font-size:13px; cursor:pointer;' onclick='openZWebTab(\"" + pageURL + "\")'>" +
                                             pageURL +
                                         "</div>" +
                                     "</div>";
@@ -11440,7 +11236,7 @@
                     ctx.font = 'bold '+fs+'px Rajdhani,sans-serif';
                     ctx.textAlign = 'center';
                     ctx.fillText('MAZE COMPLETE!', this.canvas.width/2, tyw+th*0.42);
-                    ctx.fillStyle = '#8899bb';
+                    ctx.fillStyle = '#9a9a9a';
                     ctx.font = Math.max(9,Math.floor(fs*0.62))+'px Rajdhani,sans-serif';
                     ctx.fillText(this.steps+' steps  |  '+document.getElementById('gridmaze-time').textContent, this.canvas.width/2, tyw+th*0.78);
                     ctx.textAlign = 'left';
@@ -12090,7 +11886,7 @@
                         ctx.fillStyle = '#ff3d70';
                         ctx.fillText('WIPEOUT!  ' + Math.floor(this.distance) + 'm', W / 2, by2 + bh * 0.45);
                     }
-                    ctx.fillStyle = '#8899bb';
+                    ctx.fillStyle = '#9a9a9a';
                     ctx.font = Math.max(10, fs * 0.6) + 'px Rajdhani,sans-serif';
                     ctx.fillText('Best: ' + this.best + 'm  —  Press New Game to play again', W / 2, by2 + bh * 0.80);
                     ctx.textAlign = 'left';
@@ -14117,7 +13913,7 @@
                         ctx.fillStyle='#ff3d70'; ctx.font='bold 32px Rajdhani,sans-serif';
                         ctx.textAlign='center'; ctx.textBaseline='middle';
                         ctx.fillText('GAME OVER', W/2, H/2-18);
-                        ctx.fillStyle='#8899bb'; ctx.font='16px Rajdhani,sans-serif';
+                        ctx.fillStyle='#9a9a9a'; ctx.font='16px Rajdhani,sans-serif';
                         ctx.fillText('Wave '+this.wave+'  |  Score: '+this.score, W/2, H/2+16);
                     }
                     ctx.textAlign='left'; ctx.textBaseline='alphabetic'; ctx.setLineDash([]);
@@ -14269,6 +14065,7 @@
                 }, duration);
             };
         })();
+
 </script>
 </body>
 </html>
